@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WELLS 멘토링 준비 자료 (2026-12-01)</title>
+<style>
+:root{--bg:#fafaf9;--fg:#1c1917;--muted:#6f6a64;--line:#e5e2de;--card:#fff;--soft:#f3f1ee;--accent:#0f766e;--accent-soft:#e3f2f0;--warn:#b45309;--warn-soft:#fdf1e0;--bad:#b91c1c;--bad-soft:#fde8e8;--ok:#15803d;--ok-soft:#e5f4ea;--r:10px}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--fg:#f3f2f0;--muted:#a39d96;--line:#2f2d2a;--card:#1d1c1b;--soft:#242321;--accent:#2dd4bf;--accent-soft:#12302d;--warn:#fbbf24;--warn-soft:#33270f;--bad:#f87171;--bad-soft:#3a1717;--ok:#4ade80;--ok-soft:#12301c}}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in oklab,var(--accent) 35%,transparent)}
+a:hover{border-bottom-color:var(--accent)}
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;align-self:start;height:100vh;padding:28px 16px 24px 24px;border-right:1px solid var(--line);overflow:auto}
+nav .brand{font-weight:700;font-size:16px;letter-spacing:-.02em}
+nav .meta{color:var(--muted);font-size:12px;margin:4px 0 20px}
+nav button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;color:var(--fg);font:inherit;padding:9px 10px;border-radius:8px;cursor:pointer}
+nav button .n{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;min-width:14px}
+nav button:hover{background:var(--soft)}
+nav button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav button.on .n{color:var(--accent)}
+nav .legend{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:grid;gap:6px}
+main{padding:36px 40px 80px;min-width:0}
+section.page{display:none}
+section.page.on{display:block}
+h1{font-size:26px;letter-spacing:-.03em;margin:0 0 4px;line-height:1.25}
+.sub{color:var(--muted);margin:0 0 24px;font-size:13px}
+h2{font-size:18px;letter-spacing:-.02em;margin:40px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:14.5px;margin:22px 0 8px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-left:18px}
+li{margin:3px 0}
+.lead{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:var(--r);padding:16px 20px;margin:16px 0}
+.lead .k{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.02em;margin-bottom:6px}
+.lead ul{margin:0}
+.lead li{margin:5px 0}
+.note{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:var(--r);padding:12px 18px;margin:14px 0;font-size:14px}
+.note b:first-child{color:var(--warn)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:12px 0}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.card h4{margin:0 0 6px;font-size:14px}
+.card .no{font-size:12px;color:var(--accent);font-weight:700}
+.card p,.card li{font-size:13.5px}
+.card.link{cursor:pointer}
+.card.link:hover{border-color:var(--accent)}
+.stat .v{font-size:26px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat .l{font-size:13px}
+.stat .s{font-size:11.5px;color:var(--muted);margin-top:4px}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:13.5px}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-weight:600;font-size:12.5px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.t{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;white-space:nowrap;vertical-align:1px}
+.hi{background:var(--ok-soft);color:var(--ok)}
+.mid{background:var(--warn-soft);color:var(--warn)}
+.lo{background:var(--soft);color:var(--muted)}
+.no2{background:var(--bad-soft);color:var(--bad)}
+.unk{background:var(--soft);color:var(--muted);border:1px dashed var(--muted)}
+.sug{background:var(--accent-soft);color:var(--accent)}
+.flow{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:12px 0;counter-reset:st}
+.flow>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;position:relative;counter-increment:st;font-size:13.5px}
+.flow>div::before{content:counter(st);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:12px;font-weight:700;margin-bottom:6px}
+.flow>div b{display:block;margin-bottom:2px}
+.flow>div small{color:var(--muted);display:block}
+.path{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:12px 0}
+.path>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.path h4{margin:0 0 10px;font-size:14px}
+.path ol{margin:0;padding:0;list-style:none}
+.path li{position:relative;padding:0 0 12px 22px;margin:0;font-size:13.5px;border-left:2px solid var(--line);margin-left:6px}
+.path li:last-child{border-left-color:transparent;padding-bottom:0}
+.path li::before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.path li.stop::before{background:var(--bad)}
+.bar{display:grid;grid-template-columns:minmax(120px,210px) 1fr 44px;gap:10px;align-items:center;font-size:13px;margin:5px 0}
+.bar i{display:block;height:14px;border-radius:4px;background:var(--accent)}
+.bar i.dim{background:color-mix(in oklab,var(--accent) 40%,transparent)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.cal{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));margin:12px 0}
+.cal>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;min-height:96px}
+.cal>div.peak{border-color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+.cal .m{font-weight:700;font-size:13px;margin-bottom:6px}
+.chip{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:6px;margin:2px 3px 2px 0;background:var(--soft)}
+.chip.a{background:var(--accent-soft);color:var(--accent)}
+.chip.b{background:var(--warn-soft);color:var(--warn)}
+.chip.c{background:var(--ok-soft);color:var(--ok)}
+.kw{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:12px 0}
+.kw>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.kw h4{margin:0 0 8px;font-size:12.5px;color:var(--muted);font-weight:600}
+.vs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:12px 0}
+.vs>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.vs h4{margin:0 0 8px;font-size:14px}
+.map{display:grid;grid-template-columns:1fr 28px 1fr;gap:8px 6px;align-items:stretch;margin:12px 0;font-size:13.5px}
+.map>div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.map>div.ar{background:none;border:0;display:grid;place-items:center;color:var(--accent);font-weight:700;padding:0}
+.map>div.h{background:none;border:0;font-size:12px;color:var(--muted);font-weight:600;padding:0 2px}
+.stairs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end;margin:14px 0}
+.stairs>div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--r);padding:12px 14px;font-size:13px}
+.stairs>div:nth-child(1){min-height:150px}.stairs>div:nth-child(2){min-height:180px}.stairs>div:nth-child(3){min-height:210px}.stairs>div:nth-child(4){min-height:240px}
+.stairs b{display:block;font-size:14px;margin-bottom:4px}
+.stairs .amt{color:var(--accent);font-weight:700;font-size:12.5px;margin-bottom:6px}
+details{border:1px solid var(--line);border-radius:var(--r);background:var(--card);margin:8px 0}
+details>summary{cursor:pointer;padding:11px 14px;font-weight:600;font-size:14px}
+details>div{padding:0 14px 12px}
+details .tw{border:0;border-top:1px solid var(--line);border-radius:0;margin:0 -14px}
+.check{list-style:none;padding:0}
+.check li{padding-left:24px;position:relative;margin:6px 0}
+.check li::before{content:"";position:absolute;left:2px;top:5px;width:13px;height:13px;border:1.5px solid var(--muted);border-radius:3px}
+pre{background:var(--soft);border-radius:8px;padding:12px 14px;font:12.5px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;margin:8px 0}
+.src{font-size:12px;color:var(--muted);margin:6px 0 0}
+.src a{color:var(--muted)}
+.small{font-size:12.5px;color:var(--muted)}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}nav{position:sticky;height:auto;display:flex;gap:4px;overflow-x:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);background:var(--bg);z-index:5}nav .brand,nav .meta,nav .legend{display:none}nav button{white-space:nowrap;width:auto}main{padding:22px 16px 60px}.stairs{grid-template-columns:1fr}.stairs>div{min-height:0!important}.map{grid-template-columns:1fr}.map>div.ar{transform:rotate(90deg)}.map>div.h{display:none}}
+@media print{nav{display:none}.wrap{display:block}section.page{display:block!important;page-break-after:always}main{padding:0}html{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="brand">WELLS 멘토링 준비</div>
+  <div class="meta">조사 기준일 2026-12-01</div>
+  <button data-p="p0" class="on"><span class="n">0</span>요약</button>
+  <button data-p="p1"><span class="n">1</span>지원사업 발굴</button>
+  <button data-p="p2"><span class="n">2</span>외국인 창업자</button>
+  <button data-p="p3"><span class="n">3</span>PSST 검수</button>
+  <button data-p="p4"><span class="n">4</span>B2G 제안·협력</button>
+  <button data-p="p5"><span class="n">5</span>AI 시장조사</button>
+  <button data-p="p6"><span class="n">6</span>출처·미확인</button>
+  <div class="legend">
+    <div><span class="t hi">상</span> <span class="t mid">중</span> <span class="t lo">하</span> WELLS 적합도</div>
+    <div><span class="t unk">미확인</span> 원문에서 확인 못 함</div>
+    <div><span class="t sug">제안</span> 조사자 의견</div>
+    <div>2027 일정은 2025~2026 공고 패턴에 따른 예상</div>
+  </div>
+</nav>
+<main>
+
+<!-- ============ 0 요약 ============ -->
+<section class="page on" id="p0">
+<h1>WELLS 멘토링 준비 자료</h1>
+<p class="sub">외국인 유학생·거주 외국인 웰니스와 정착 지원 사업 · 2025~2026 공고 기준 · 조사일 2026-12-01</p>
+
+<div class="lead"><div class="k">전체 결론</div>
+<ul>
+<li><b>명분은 충분, 증거가 부족.</b> 유학생 30만 명 돌파와 정책의 "유치에서 정착으로" 전환으로 WELLS의 사회적 명분은 이미 공식 문서에 있음. 선정 가능성을 가르는 것은 "누가 돈을 내는가"의 증거(유료 계약, LOI, 파일럿 수치).</li>
+<li><b>지원사업보다 체류자격이 먼저.</b> 대표가 D-2·D-10이면 사업을 실제로 운영하는 순간 체류자격 위반 소지. 비자 경로를 먼저 정하고 그 위에 지원사업 순서를 얹어야 함.</li>
+<li><b>돈이 나오는 길은 두 갈래.</b> (1) 창업 지원금: 2~4월 집중. (2) 정착지원 예산: 대학 RISE 용역과 지자체 공모로 흐르며, 스타트업은 용역 수행사나 컨소시엄으로 들어감.</li>
+</ul></div>
+
+<h2>주제별 한 줄 결론</h2>
+<div class="grid g2">
+  <div class="card link" data-go="p1"><div class="no">1 지원사업 발굴</div><h4>외국인 대표를 명시적으로 뽑는 사업부터</h4><p>1순위 아산 상회(2~3월, 최대 800만 원, 외국인등록증 보유 대표). 다음은 글로벌 스타트업 창업사업화(3~4월, 평균 5천만 원, 대표 전원 외국 국적 조건), CMK 임팩트프러너, 사회적기업 창업지원.</p></div>
+  <div class="card link" data-go="p2"><div class="no">2 외국인 창업자</div><h4>D-8-4 경로를 먼저 설계</h4><p>기술창업비자 D-8-4는 300점 중 60점 + 필수항목 1개 + 본인이 법인 신설. 예비·초기창업패키지는 FAQ상 외국인 신청 가능. 한국인 공동대표를 두면 외국인 전용 사업 자격을 잃음.</p></div>
+  <div class="card link" data-go="p3"><div class="no">3 PSST 검수</div><h4>문제를 "지불자의 비용"으로 번역</h4><p>유학생의 어려움을 대학의 중도탈락률·불법체류율·인증 유지 문제로 바꿔 쓰고, 파일럿의 사전·사후 수치와 유료 계약 1건을 넣는 것이 핵심. 2026년부터 AI 생성률·표절 검사 도입.</p></div>
+  <div class="card link" data-go="p4"><div class="no">4 B2G 제안·협력</div><h4>첫 계약은 대학 대상 2천만~5천만 원 소액 용역</h4><p>대학의 구매 이유는 인증 유지와 RISE 정주 성과. 지자체 보조금은 비영리·대학과 컨소시엄으로. 12~1월이 제안 적기.</p></div>
+  <div class="card link" data-go="p5"><div class="no">5 AI 시장조사 효율화</div><h4>공식 용어가 아니라 "작업 분담"을 뜻하는 말</h4><p>자료 찾기·정리·계산은 AI에, 수치 검증과 고객 인터뷰는 사람이. AI가 만든 숫자는 쓰지 않고, 모든 수치에 출처 기록표를 붙이는 것이 규칙.</p></div>
+</div>
+
+<h2>문제 정의에 바로 쓸 수 있는 숫자</h2>
+<div class="grid g4">
+  <div class="card stat"><div class="v">298.8만 명</div><div class="l">국내 체류 외국인</div><div class="s">2026.10 말, 법무부 통계월보</div></div>
+  <div class="card stat"><div class="v">30만 7,464명</div><div class="l">고등교육기관 외국인 유학생</div><div class="s">2026.4.1, 교육부 교육기본통계. 전년 대비 21% 증가</div></div>
+  <div class="card stat"><div class="v">70%</div><div class="l">졸업 후 한국을 떠난 유학생</div><div class="s">법무부 2019~2025 입학생 추적 분석(2026.9)</div></div>
+  <div class="card stat"><div class="v">53.9%</div><div class="l">어려울 때 "혼자 해결"</div><div class="s">2026 유학생 설문. "학교 도움"은 15.1%. 교육부 전략 문서</div></div>
+</div>
+<p class="small">유학생 수는 교육부(재적, 4월 1일)와 법무부(체류자격 D-2+D-4, 2026.10 말 35만 6,303명) 기준이 달라 한 문서에서 섞어 쓰지 않아야 함.</p>
+
+<h2>멘토링 전에 멘티에게 먼저 물어볼 5가지</h2>
+<p class="small">답에 따라 추천이 달라지는 질문만 추렸음.</p>
+<div class="tw"><table>
+<tr><th>질문</th><th>왜 중요한가</th><th>답에 따른 분기</th></tr>
+<tr><td>1. 대표의 체류자격은?</td><td>사업 운영 가능 여부를 결정</td><td>D-2·D-10: 비자 전환이 선행 과제 / F-2·F-5·F-6: 바로 창업 가능</td></tr>
+<tr><td>2. 대표 구성은?</td><td>외국인 전용 사업은 대표 전원 외국 국적 요구</td><td>외국인 단독: 전용 사업 + D-8-4 유리 / 한국인 공동대표: 일반 사업 위주</td></tr>
+<tr><td>3. 사업자·법인 등록 여부는?</td><td>예비 단계 사업은 등록이 없어야 함</td><td>미등록: 아산 상회, 관광벤처 예비, 모두의 창업 / 등록: 초기창업패키지, CMK 초기</td></tr>
+<tr><td>4. 기술 요소가 있는가?</td><td>중기부 창업사업은 기술창업 한정, D-8-4는 지재권 점수</td><td>앱·플랫폼·데이터 있음: 중기부 계열 / 프로그램 운영 중심: 사회적기업·관광·재단 계열</td></tr>
+<tr><td>5. 파일럿 실적은?</td><td>PSST와 B2G 제안의 핵심 증거</td><td>있음: 수치화해서 전면 배치 / 없음: 1학기 무상 파일럿부터</td></tr>
+</table></div>
+
+<h2>60분 멘토링 진행안 <span class="t sug">제안</span></h2>
+<div class="flow">
+  <div><b>현황 확인 10분</b><small>위 5가지 질문</small></div>
+  <div><b>비자와 지원사업 15분</b><small>경로 하나를 정하고 2027 캘린더에 표시</small></div>
+  <div><b>PSST 약점 15분</b><small>지불 주체, 근거 수치, 차별성 3가지만</small></div>
+  <div><b>B2G 첫 계약 10분</b><small>대학 1곳, 5천만 원 이하 패키지 설계</small></div>
+  <div><b>AI 활용 규칙 10분</b><small>출처 기록표와 숙제 부여</small></div>
+</div>
+
+<h2>지금 알아야 할 변수 3가지</h2>
+<div class="grid">
+  <div class="card"><h4>예비창업패키지의 2027년 존속 여부</h4><p>2027년 정부 예산안에서 별도 편성 없이 '모두의 창업'(4,411억 원, 2만 명)으로 일원화하는 방향. 국회 심의 중이라 확정 아님. 확정 후 통합공고에서 확인 필요.</p></div>
+  <div class="card"><h4>유학생 정책의 방향 전환</h4><p>법무부가 2026.10 유학생 비자정책을 '유치'에서 '성장'으로 전환한다고 발표. 교육부는 2026.9 전략에서 상담·적응 지원 실적을 인증 평가에 반영하겠다고 밝힘. WELLS에 우호적인 흐름.</p></div>
+  <div class="card"><h4>사업계획서 AI 검증 도입</h4><p>'모두의 창업' 2차부터 AI 생성률 검사와 표절 검사 도입. AI 사용 자체를 금지한다는 문구는 없지만, 직접 조사한 데이터와 팀 고유 경험이 더 중요해짐.</p></div>
+</div>
+<p class="small">멘티의 사업계획서 초안은 이 자료에 포함되지 않았음. 초안을 받으면 3번 페이지의 검수표에 대조해 항목별 의견을 붙일 수 있음.</p>
+</section>
+
+<!-- ============ 1 지원사업 ============ -->
+<section class="page" id="p1">
+<h1>1. WELLS에 맞는 지원사업</h1>
+<p class="sub">'모두의 창업' 제외 · 2025~2026 실제 공고 기준 · 2027 시기는 예상</p>
+
+<div class="lead"><div class="k">결론</div>
+<ul>
+<li><b>1순위는 아산나눔재단 '아산 상회'.</b> 외국인 대표(외국인등록증 보유)의 예비·초기 팀을 명시적으로 뽑는 사업은 이번 조사에서 이것과 중기부 '글로벌 스타트업 창업사업화' 둘뿐.</li>
+<li><b>큰 자금은 2~4월에 몰림.</b> 글로벌 스타트업 창업사업화, CMK 임팩트프러너, 사회적기업 창업지원, 관광벤처가 모두 이 시기.</li>
+<li><b>'외국인·유학생 정착지원' 예산은 스타트업 공모로 나오지 않음.</b> 대학 RISE 사업단 용역과 지자체의 비영리·대학 대상 공모로 나옴. 수행사 또는 컨소시엄으로 접근.</li>
+<li><b>유학생 팀이면 경진대회 4개를 함께.</b> 비용이 거의 없고 수상 실적과 비자 점수를 같이 쌓을 수 있음.</li>
+</ul></div>
+
+<div class="note"><b>변수.</b> 예비창업패키지는 2026년 300명 내외(일반 110, 여성 70, 소셜벤처 70, 사내벤처 50팀)로 줄었고, 2027년 정부 예산안에서는 '모두의 창업'으로 일원화하는 방향. 국회 심의 중이라 확정되지 않았음. 대신 초기창업패키지에 '사회연대경제 트랙'(최대 1억 원) 신설이 예고됨.</div>
+
+<h2>검색 키워드 도출</h2>
+<p class="small">"외국인 창업"만 검색하면 비자 사업만 나옴. 4개 군을 조합해야 WELLS에 맞는 사업이 보임.</p>
+<div class="kw">
+  <div><h4>대상</h4><span class="chip a">외국인</span><span class="chip a">유학생</span><span class="chip">외국인주민</span><span class="chip">이주민</span><span class="chip">다문화</span><span class="chip">인바운드 창업</span></div>
+  <div><h4>문제</h4><span class="chip a">정착지원</span><span class="chip">정주</span><span class="chip">적응</span><span class="chip">정신건강·심리상담</span><span class="chip">고립</span><span class="chip">지역사회 교류</span><span class="chip">지방소멸</span><span class="chip">생활인구</span></div>
+  <div><h4>해법</h4><span class="chip">웰니스</span><span class="chip">웰니스관광</span><span class="chip">커뮤니티</span><span class="chip">소셜벤처</span><span class="chip">사회적기업</span><span class="chip">사회연대경제</span><span class="chip">관광벤처</span><span class="chip">임팩트</span></div>
+  <div><h4>정책</h4><span class="chip">RISE</span><span class="chip">지역특화형 비자 F-2-R</span><span class="chip">광역형 비자</span><span class="chip">OASIS</span><span class="chip">D-8-4</span><span class="chip">글로벌스타트업센터</span><span class="chip">KSGC</span><span class="chip">캠퍼스타운</span></div>
+</div>
+<div class="map">
+  <div class="h">키워드 조합</div><div class="h"></div><div class="h">찾아지는 사업군</div>
+  <div>외국인 + 창업 / 인바운드</div><div class="ar">→</div><div>글로벌 스타트업 창업사업화, KSGC, OASIS, 아산 상회</div>
+  <div>유학생 + 정주 / 정착지원</div><div class="ar">→</div><div>대학 RISE 용역, 지자체 외국인주민 공모</div>
+  <div>사회문제 + 소셜벤처 / 임팩트</div><div class="ar">→</div><div>사회적기업 창업지원, CMK 임팩트프러너, 소셜벤처 대회</div>
+  <div>웰니스 + 체험 / 관광</div><div class="ar">→</div><div>관광벤처 공모, 지역 웰니스 관광 공모</div>
+</div>
+<p class="small">공고 검색처: K-Startup, 기업마당(bizinfo), 나라장터, 각 재단 홈페이지. 나라장터에는 "유학생 정주", "외국인 유학생" 키워드 알림을 걸어 둘 것. <span class="t sug">제안</span></p>
+
+<h2>우선순위 Top 7</h2>
+<div class="tw"><table>
+<tr><th>순위</th><th>사업 / 주관</th><th>접수 시기</th><th>지원 내용</th><th>자격 핵심</th><th>적합도</th><th>준비 포인트</th></tr>
+<tr><td class="num">1</td><td><b>아산 상회</b><br>아산나눔재단</td><td class="num">2026: 3.5~3.31<br>2027 예상 2~3월</td><td>최대 800만 원, 약 7개월 인큐베이팅, 정주영 창업경진대회 진출 기회</td><td>대표가 북한이탈주민·이주배경주민·외국인(외국인등록증). 2인 이상 예비팀 또는 설립 5년 이내. 10팀 선발</td><td><span class="t hi">상</span></td><td>창업 가능 비자 취득 계획 준비. 팀원은 내국인 가능</td></tr>
+<tr><td class="num">2</td><td><b>글로벌 스타트업 창업사업화</b><br>중기부·창업진흥원(GSC)</td><td class="num">2026: 3.18~4.10<br>2027 3월경(잠정)</td><td>약 15개사, 평균 5천만 원(최대 8천만 원). 전 과정 영어</td><td>대표 전원 비한국 국적. 예비 또는 7년 이내 기술창업. 협약 전 국내 법인 설립</td><td><span class="t hi">상</span> 조건부</td><td>기술 요소 필수. 같은 해 KSGC 참여자는 제외. 2025년 경쟁률 13:1</td></tr>
+<tr><td class="num">3</td><td><b>CMK 임팩트프러너</b><br>현대차 정몽구 재단(운영 MYSC)</td><td class="num">2026: 3.19~4.9<br>대학생 트랙 5월</td><td>초기 트랙 최대 7천만 원(15명), 성장 트랙 최대 1.3억 원</td><td>초기는 법인 3년 미만, 예비는 대학생</td><td><span class="t hi">상</span></td><td>외국인 가능 여부 <span class="t unk">미확인</span>. 지원 전 문의</td></tr>
+<tr><td class="num">4</td><td><b>사회적기업 창업지원사업</b><br>고용부·사회적기업진흥원</td><td class="num">2026: 3.30~4.17<br>추가 5~7월</td><td>창업지원금, 멘토링, 협업공간. 초기창업형 금액 <span class="t unk">미확인</span></td><td>대표 포함 2인 이상. 미창업~창업 5년 이내</td><td><span class="t hi">상</span></td><td>'돌봄·사회서비스' 특화 창업지원기관 선택</td></tr>
+<tr><td class="num">5</td><td><b>관광벤처사업 공모(예비)</b><br>문체부·한국관광공사</td><td class="num">2025: 2.3~3.4<br>2027 예상 2~3월</td><td>2026 추경 공모 기준 예비 최대 7천만 원</td><td>예비창업자 / 3년 이내 / 3~7년</td><td><span class="t mid">중~상</span></td><td>"외국인 대상 웰니스 체험·지역 교류"로 관광 상품화</td></tr>
+<tr><td class="num">6</td><td><b>RISE 대학 용역 + 지자체 공모</b><br>각 대학·지자체</td><td class="num">1월부터 연중</td><td>용역 대금. 예: 부경대 유학생 취업·정주 통합지원 용역 1억 원(2026.8)</td><td>입찰 자격(사업자). 지자체 공모는 비영리·대학 대상이 많음</td><td><span class="t hi">상</span></td><td>매출과 실증을 동시에 확보. 4번 페이지 참고</td></tr>
+<tr><td class="num">7</td><td><b>예비창업패키지 소셜벤처 특화</b><br>중기부·창업진흥원</td><td class="num">2026: 3.6~3.26<br>2027 미확정</td><td>평균 0.4억 원, 자부담 없음. 소셜벤처 70명</td><td>사업자등록·법인 대표권이 없어야 함. 기술창업 한정</td><td><span class="t mid">변수</span></td><td>2027 일원화 여부 확인. 창업 후 3개월 내 소셜벤처 판별기준 미충족 시 '실패' 판정</td></tr>
+</table></div>
+
+<h3>유학생 중심 팀이면 함께 넣을 4개</h3>
+<div class="tw"><table>
+<tr><th>사업</th><th>시기(2026)</th><th>내용</th><th>자격</th></tr>
+<tr><td>학생 창업유망팀 300+ 유학생 우선선발 (교육부)</td><td class="num">4.8~4.27</td><td>400팀 중 유학생 대표팀 10팀 우선선발. 교육·멘토링·IR</td><td>전원 국내 학교 소속(졸업생 불가)</td></tr>
+<tr><td>KSGC for Students (중기부)</td><td class="num">5~8월 접수(자료마다 다름), 8~12월 운영</td><td>최대 20팀, 멘토링·피칭. 상위 3팀 상금 700만·500만·300만 원</td><td>유학생이 이끄는 예비팀, 전원 재학생, 유학생 50% 이상</td></tr>
+<tr><td>서울글로벌센터 외국인 창업경진대회</td><td class="num">7.24~8.11</td><td>상금 200만·100만·70만 원, 1위 D-8-4 점수 30점</td><td>합법 체류 외국인 예비·초기 창업자</td></tr>
+<tr><td>외국인 창업대전 OASIS-6 (법무부)</td><td class="num">10.8~10.27</td><td>D-8-4 필수항목 점수</td><td>합법 체류 외국인, 팀장 외국인, 5인 이내, 기술창업</td></tr>
+</table></div>
+
+<h2>2027년 지원 캘린더 <span class="t sug">예상</span></h2>
+<div class="cal">
+  <div><div class="m">1월</div><span class="chip a">초기창업패키지</span><span class="chip c">경기도 외국인주민 공모</span><span class="chip">통합공고 확인</span></div>
+  <div class="peak"><div class="m">2월</div><span class="chip a">관광벤처 공모</span><span class="chip a">아산 상회 모집 발표</span></div>
+  <div class="peak"><div class="m">3월</div><span class="chip a">아산 상회 마감</span><span class="chip a">글로벌 창업사업화</span><span class="chip a">CMK 임팩트프러너</span><span class="chip a">사회적기업 창업지원</span></div>
+  <div class="peak"><div class="m">4월</div><span class="chip a">사회적기업 마감</span><span class="chip b">유망팀 300+</span><span class="chip c">대학 용역 공고</span></div>
+  <div><div class="m">5월</div><span class="chip a">CMK 대학생 트랙</span><span class="chip b">KSGC(유학생 트랙 포함)</span></div>
+  <div><div class="m">6월</div><span class="chip b">부산 OASIS-9</span><span class="chip b">OASIS-8 법인설립 지원</span></div>
+  <div><div class="m">7월</div><span class="chip b">서울글로벌센터 경진대회</span><span class="chip a">소셜벤처 리그</span></div>
+  <div><div class="m">8월</div><span class="chip a">성동구 소셜벤처 대회</span><span class="chip c">RISE 하반기 용역</span></div>
+  <div><div class="m">9월</div><span class="chip">발표평가 시즌</span></div>
+  <div><div class="m">10월</div><span class="chip b">외국인 창업대전 OASIS-6</span><span class="chip a">신한 HERO IR</span></div>
+  <div><div class="m">11월</div><span class="chip b">GSC 워크스페이스 입주</span><span class="chip c">RISE 잔여 과업</span></div>
+  <div><div class="m">12월</div><span class="chip">사업계획서 정비</span><span class="chip c">대학 3월 학기 제안</span></div>
+</div>
+<p class="small"><span class="chip a">자금</span><span class="chip b">경진대회·비자 점수</span><span class="chip c">B2G 매출</span></p>
+
+<h2>분류별 전체 목록</h2>
+<details><summary>(a) 범용 창업사업화</summary><div><div class="tw"><table>
+<tr><th>사업</th><th>2026 접수</th><th>지원</th><th>자격</th><th>적합도</th></tr>
+<tr><td>예비창업패키지</td><td class="num">3.6~3.26</td><td>평균 0.4억 원(1단계 2천만 원 내외, 2단계는 중간평가 후)</td><td>사업자등록·법인 대표권 없는 자, 기술창업</td><td><span class="t mid">변수</span></td></tr>
+<tr><td>초기창업패키지(일반형)</td><td class="num">1.23~2.13</td><td>최대 1억 원, 자부담 있음</td><td>창업 3년 이내 대표</td><td><span class="t mid">중</span> 법인 설립 후</td></tr>
+<tr><td>초기창업패키지 사회연대경제 트랙</td><td class="num">2027 신설 예고</td><td>최대 1억 원, 초기투자 연계</td><td>창업 3년 미만 사회연대경제기업</td><td><span class="t mid">중~상</span></td></tr>
+<tr><td>청년창업사관학교</td><td class="num">1.30~2.13</td><td>최대 1억 원(총사업비 70% 이내)</td><td>만 39세 이하, 3년 이내. 기술 집약 업종 중심</td><td><span class="t lo">중~하</span> 2027 존속 불확실</td></tr>
+<tr><td>창업중심대학(지역기반)</td><td class="num">3.3~3.23</td><td>사업화 자금 <span class="t unk">미확인</span></td><td>예비~7년</td><td><span class="t mid">중</span></td></tr>
+</table></div></div></details>
+<details><summary>(b) 사회적가치형</summary><div><div class="tw"><table>
+<tr><th>사업</th><th>2026 접수</th><th>지원</th><th>자격</th><th>적합도</th></tr>
+<tr><td>사회적기업 창업지원사업</td><td class="num">3.30~4.17</td><td>창업지원금·멘토링·공간</td><td>2인 이상 팀, 미창업~5년</td><td><span class="t hi">상</span></td></tr>
+<tr><td>사회혁신 소셜벤처 리그(모두의 창업 하위)</td><td class="num">7.30~8.19</td><td>서류 통과 200만 원, 발표 통과 500만 원, 최종 10개사 표창·자금</td><td>예비 또는 7년 이내</td><td><span class="t mid">중</span></td></tr>
+<tr><td>소셜벤처 혁신경연대회(성동구)</td><td class="num">8.3~8.21</td><td>500만~1,500만 원</td><td>7년 이내 소셜벤처(사업자 필요)</td><td><span class="t mid">중</span></td></tr>
+<tr><td>청년마을 만들기(행안부)</td><td class="num">1.15~2.10</td><td>3년간 6억 원</td><td>사업자 보유 청년단체</td><td><span class="t lo">하</span></td></tr>
+</table></div></div></details>
+<details><summary>(c) 로컬·관광·웰니스</summary><div><div class="tw"><table>
+<tr><th>사업</th><th>2026 접수</th><th>지원</th><th>자격</th><th>적합도</th></tr>
+<tr><td>관광벤처사업 공모</td><td class="num">2~3월, 추경 4.29~5.15</td><td>예비 최대 7천만, 초기 8천만, 성장 1억 원</td><td>예비 / 3년 이내 / 3~7년</td><td><span class="t mid">중~상</span></td></tr>
+<tr><td>로컬기업 육성(구 로컬크리에이터)</td><td class="num">4.1~4.24</td><td>성장지원 최대 300만 원 등</td><td>소상공인</td><td><span class="t lo">하~중</span></td></tr>
+<tr><td>지역 웰니스·관광 공모(광주·충남 등)</td><td class="num">지역별 상이</td><td>충남 1천만~3천만 원</td><td>해당 지역 소재</td><td><span class="t lo">하</span></td></tr>
+</table></div><p class="small">2026 관광벤처는 1,500여 건 중 100개 선정(15:1). K-컬처 기반 외국인 방한 서비스, 체류형 웰니스 체험이 포함됨.</p></div></details>
+<details><summary>(d) 외국인 창업·유학생 특화</summary><div><div class="tw"><table>
+<tr><th>사업</th><th>2026 시기</th><th>지원</th><th>자격</th><th>적합도</th></tr>
+<tr><td>글로벌 스타트업 창업사업화</td><td class="num">3.18~4.10</td><td>평균 5천만 원</td><td>대표 전원 외국 국적</td><td><span class="t hi">상</span></td></tr>
+<tr><td>K-Startup Grand Challenge 본 트랙</td><td class="num">5.6~6.17</td><td>총상금 3.8억 원, 비자 지원</td><td>글로벌 스타트업</td><td><span class="t lo">하~중</span></td></tr>
+<tr><td>OASIS-9 창업사업화지원(부산)</td><td class="num">6월</td><td>사업화 자금, D-8-4 점수</td><td>부산 지역 대학 유학생 창업동아리</td><td><span class="t mid">중</span></td></tr>
+<tr><td>OASIS-8 법인설립지원</td><td class="num">연 2~3회</td><td>법무사 매칭, 설립 지원</td><td>OASIS 수료 외국인</td><td><span class="t mid">중</span></td></tr>
+<tr><td>글로벌스타트업센터 워크스페이스</td><td class="num">11월(다음 해분)</td><td>강남 좌석 월 5.5만 원, 사업자 주소</td><td>대표 전원 외국 국적</td><td><span class="t mid">중</span></td></tr>
+<tr><td>SNU K-Startup Launchpad, 숭실대 유학생 창업스쿨</td><td class="num">6~7월, 하반기</td><td>교육·컨설팅</td><td>외국인 유학생</td><td><span class="t mid">중</span></td></tr>
+</table></div></div></details>
+<details><summary>(e) 지자체 외국인주민·유학생 정착지원, RISE</summary><div><div class="tw"><table>
+<tr><th>사업</th><th>시기</th><th>지원</th><th>신청 대상</th><th>적합도</th></tr>
+<tr><td>RISE 대학 사업단 용역</td><td class="num">연중(나라장터)</td><td>용역 대금 수천만~1억 원</td><td>사업자</td><td><span class="t hi">상</span></td></tr>
+<tr><td>경기도 외국인주민·고려인동포 지원사업</td><td class="num">1월</td><td>분야당 최대 3천만 원. 심리 상담, 문화체육 포함</td><td>도내 비영리법인·단체, 대학</td><td><span class="t mid">중</span> 컨소시엄</td></tr>
+<tr><td>대전 외국인주민 지원 공모</td><td class="num"><span class="t unk">미확인</span></td><td>단체별 800만~1,000만 원</td><td>단체</td><td><span class="t mid">중</span></td></tr>
+<tr><td>서울글로벌센터 외국인주민 커뮤니티 활동 지원</td><td class="num">여름</td><td><span class="t unk">미확인</span></td><td>서울 기반 외국인 커뮤니티</td><td><span class="t mid">중</span></td></tr>
+<tr><td>부산 Study Busan Hub</td><td class="num">2026.2 개소</td><td>유학생 상담, 거점병원 연계</td><td>협력기관</td><td><span class="t mid">중</span></td></tr>
+</table></div></div></details>
+<details><summary>(f) 민간·재단</summary><div><div class="tw"><table>
+<tr><th>사업</th><th>2026 시기</th><th>지원</th><th>자격</th><th>적합도</th></tr>
+<tr><td>아산 상회</td><td class="num">3.5~3.31</td><td>최대 800만 원</td><td>외국인 대표 명시</td><td><span class="t hi">상</span></td></tr>
+<tr><td>정주영 창업경진대회 '뉴커머' 부문</td><td class="num">10월</td><td>피칭 기회</td><td>아산 상회 선발팀</td><td><span class="t hi">상</span> 경유</td></tr>
+<tr><td>CMK 임팩트프러너</td><td class="num">3.19~4.9</td><td>최대 7천만 원 / 1.3억 원</td><td>법인 3년 미만 / 3~7년 / 대학생</td><td><span class="t hi">상</span></td></tr>
+<tr><td>신한 스퀘어브릿지 HERO IR</td><td class="num">10월</td><td>총상금 3천만 원</td><td>만 34세 이하 대학(원)생</td><td><span class="t mid">중</span></td></tr>
+<tr><td>임팩트 액셀러레이터(소풍벤처스, MYSC, 임팩트스퀘어)</td><td class="num">수시</td><td>시드 투자, 액셀러레이팅</td><td>프로그램별</td><td><span class="t mid">중</span></td></tr>
+</table></div></div></details>
+
+<h2>확인하지 못한 것</h2>
+<ul>
+<li>CMK, 사회적기업 창업지원, 관광벤처의 외국인 대표 신청 가능 여부: 공고문에서 명시 문구를 찾지 못함. 지원 전 주관기관 문의 필요.</li>
+<li>생애최초 청년창업, 신사업창업사관학교, LH 소셜벤처, 서울글로벌창업센터 모집 조건.</li>
+<li>일부 금액·일정은 공고를 정리한 2차 자료 기준. 지원 전 원 공고문 대조 필요.</li>
+</ul>
+</section>
+
+<!-- ============ 2 외국인 창업자 ============ -->
+<section class="page" id="p2">
+<h1>2. 외국인 창업자가 지원 가능한 사업과 유의사항</h1>
+<p class="sub">체류자격, 전용 프로그램, 일반 사업의 국적 요건, 신청 실무</p>
+
+<div class="lead"><div class="k">결론</div>
+<ul>
+<li><b>가장 큰 리스크는 체류자격.</b> D-2(유학)·D-10(구직) 상태로 사업을 실제 운영하면 체류자격 외 활동 위반 소지. 사업자등록이 된다고 운영이 허용되는 것은 아님.</li>
+<li><b>표준 경로는 D-8-4(기술창업비자).</b> 300점 중 60점 이상 + 필수항목 1개 + 본인이 한국 법인 신설. 재학생은 학력 요건 때문에 일반 경로가 막혀 있고, 학력 무관 추천 경로인 스타트업 코리아 특별비자가 대안.</li>
+<li><b>예비·초기창업패키지는 FAQ상 외국인 신청 가능.</b> 다만 확인된 것은 외국인등록번호 실명인증뿐이고, 체류자격 요건 문구는 확인하지 못함.</li>
+<li><b>대표 구성이 전략을 가름.</b> 한국인 공동대표를 두면 외국인 전용 사업 자격을 잃음.</li>
+<li><b>WELLS의 약점은 기술 요건.</b> 웰니스·정착 서비스라 D-8-4 필수항목(지재권 등)을 무엇으로 채울지 먼저 정해야 함. <span class="t sug">제안</span></li>
+</ul></div>
+
+<h2>체류자격별 사업 운영 가능 여부</h2>
+<div class="tw"><table>
+<tr><th>체류자격</th><th>사업 운영·대표 활동</th><th>근거와 리스크</th></tr>
+<tr><td>D-2 유학</td><td><span class="t no2">원칙 불가</span></td><td>영리·취업 활동 원칙 금지. 시간제 취업만 사전 허가로 가능. 창업은 체류자격 변경 대상</td></tr>
+<tr><td>D-10-1 구직</td><td><span class="t no2">불가</span></td><td>취업활동이 가능한 자격이 아님</td></tr>
+<tr><td>D-10-2 기술창업준비</td><td><span class="t mid">준비활동만</span></td><td>교육, 특허 출원, 법인 설립 준비. 최초 6개월, 최대 2년</td></tr>
+<tr><td>E-7 특정활동</td><td><span class="t mid">허가 범위 내</span></td><td>지정 근무처 밖 사업 운영은 리스크. 겸업 허가 가능 여부 <span class="t unk">미확인</span></td></tr>
+<tr><td>D-8-4 기술창업</td><td><span class="t hi">가능</span></td><td>본인이 신설한 법인 운영. 최초 1년, 매년 연장</td></tr>
+<tr><td>F-2 거주</td><td><span class="t hi">대부분 가능</span></td><td>세부 코드에 따라 제한 있을 수 있음</td></tr>
+<tr><td>F-5 영주 / F-6 결혼이민</td><td><span class="t hi">가능</span></td><td>활동범위 제한 없음</td></tr>
+</table></div>
+<p class="small">위반 시: 허가 없이 체류자격 외 활동을 한 유학생은 3년 이하 징역 또는 3천만 원 이하 벌금, 강제퇴거 대상(생활법령정보). 2026.11부터 유학생 취업제한 업종 불법취업은 1회 적발에도 원칙적 강제퇴거로 강화됨.</p>
+
+<h2>체류자격별 추천 경로 <span class="t sug">제안</span></h2>
+<p class="small">공통 0단계: 글로벌스타트업센터(GSC) 원스톱 상담으로 비자와 법인 순서를 확정.</p>
+<div class="path">
+  <div><h4>A. D-2 재학 중</h4><ol>
+    <li class="stop">매출·영업 활동, 사업자등록, 대표 취임은 보류</li>
+    <li>OASIS 교육(1·2·4·5) 이수, 특허 출원, TOPIK·KIIP 점수 확보</li>
+    <li>유학생 대상 경진대회 참가(KSGC for Students, 유망팀 300+, OASIS-6)</li>
+    <li>아산 상회 지원(창업 가능 비자 취득 예정자도 허용)</li>
+    <li>졸업 전 창업이 필요하면 스타트업 코리아 특별비자 추천 신청</li>
+    <li>졸업 후 B로</li>
+  </ol></div>
+  <div><h4>B. 졸업 직후 또는 D-10</h4><ol>
+    <li>법인 준비가 덜 됐으면 D-10-2로 변경</li>
+    <li>60점과 필수항목 1개 확보</li>
+    <li>본인 명의 법인 신설(OASIS-8 지원 가능) 후 D-8-4로 변경</li>
+    <li>글로벌 스타트업 창업사업화(3월) 지원. 같은 해 KSGC와는 택일</li>
+    <li>다음 해 초기창업패키지, CMK 초기 트랙으로</li>
+  </ol></div>
+  <div><h4>C. F-2·F-5·F-6</h4><ol>
+    <li>체류 제약 없음. 개인사업자 또는 법인 설립 가능</li>
+    <li>일반 사업(초기창업패키지, 사회적기업 창업지원, 관광벤처)과 외국인 전용 사업 모두 대상</li>
+    <li>대학·지자체와 바로 계약 가능. B2G 파일럿을 앞당길 것</li>
+  </ol></div>
+</div>
+
+<h2>D-8-4 점수 구조</h2>
+<div class="grid g2">
+<div class="card">
+  <h4>합격선: 300점 중 60점 + 필수항목 1개 이상</h4>
+  <div class="bar"><span>특허 등록</span><i style="width:100%"></i><span>60</span></div>
+  <div class="bar"><span>1억 원 이상 투자유치</span><i style="width:100%"></i><span>60</span></div>
+  <div class="bar"><span>실용신안·디자인 등록</span><i style="width:50%"></i><span>30</span></div>
+  <div class="bar"><span>정부 창업지원사업 수혜(직접 사업비 3천만 원 이상)</span><i style="width:50%"></i><span>30</span></div>
+  <div class="bar"><span>OASIS-6 또는 OASIS-9</span><i style="width:50%"></i><span>각 30</span></div>
+  <div class="bar"><span>특허 출원</span><i style="width:17%"></i><span>최대 10</span></div>
+  <p class="small">위는 필수항목(최대 180점). 공동 실적은 인원수로 나눔.</p>
+</div>
+<div class="card">
+  <h4>선택항목(최대 120점)</h4>
+  <div class="bar"><span>TOPIK 5급 또는 KIIP 5단계</span><i class="dim" style="width:100%"></i><span>20</span></div>
+  <div class="bar"><span>OASIS-5·7·8</span><i class="dim" style="width:75%"></i><span>각 15</span></div>
+  <div class="bar"><span>OASIS-1·2·4</span><i class="dim" style="width:50%"></i><span>각 10</span></div>
+  <div class="bar"><span>TOPIK 3급 또는 KIIP 3단계</span><i class="dim" style="width:50%"></i><span>10</span></div>
+  <div class="bar"><span>석사 이상</span><i class="dim" style="width:50%"></i><span>10</span></div>
+  <p class="small">60점 조합 예: OASIS-1(10) + 4(10) + 5(15) + 8(15) + 특허 출원(10). 학력은 국내 전문학사 이상 또는 국외 학사 이상(취득 예정자 제외).</p>
+</div>
+</div>
+<ul>
+<li><b>WELLS 적용.</b> 서비스형이라 특허가 어렵다면 필수항목은 OASIS-6(외국인 창업대전) 입상, 서울글로벌센터 경진대회 1위(30점, 필수항목 인정 여부는 확인 필요), 디자인 등록, 정부지원사업 수혜 중에서 골라야 함. <span class="t sug">제안</span></li>
+<li>일부 사이트에 남아 있는 "448점 중 80점"은 이전 기준으로 보임. 신청 시점의 법무부 매뉴얼로 확인.</li>
+<li>현황: D-8-4 체류자는 2023년 127명에서 2026년 4월 253명으로 증가.</li>
+</ul>
+
+<h2>외국인 전용·우대 프로그램</h2>
+<div class="tw"><table>
+<tr><th>프로그램</th><th>핵심</th><th>자격</th><th>유의</th></tr>
+<tr><td><b>글로벌 스타트업 창업사업화</b> (중기부)</td><td>2026: 15개사, 평균 5천만 원(최대 8천만 원), 협약 약 10개월, 전 절차 영어</td><td>대표 전원 비한국 국적, 예비 또는 7년 이내 기술창업, 협약 전 한국 법인 설립</td><td>타 중앙정부 창업사업 수행 중이거나 같은 해 KSGC 참여 시 제외. 지정 은행 계좌 개설 필수</td></tr>
+<tr><td><b>K-Startup Grand Challenge</b></td><td>2026: 100팀(일반 80, 유학생 20). 총상금 3.8억 원</td><td>대표 전원 비한국 국적</td><td>유학생 트랙은 재학증명서로 확인. 3단계는 한국 법인 필요</td></tr>
+<tr><td><b>스타트업 코리아 특별비자</b> D-8-4(S)</td><td>민간 평가위 평가 후 중기부 추천, 법무부 발급. 학력·점수 요건 최소화</td><td>한국 국적이 아닌 (예비)창업기업 대표</td><td>누적 발급 24건(2026.4)으로 문이 좁음. 추천서 유효 12개월</td></tr>
+<tr><td><b>OASIS</b> (법무부·중기부 지정 센터)</td><td>교육과 대회로 D-8-4 점수 부여</td><td>합법 체류 외국인</td><td>자금보다 비자 점수 목적</td></tr>
+<tr><td><b>글로벌스타트업센터</b> GSC</td><td>비자·법인설립 상담, 사무공간, 네트워킹</td><td>외국 국적 예비창업자 또는 7년 이내 기술창업</td><td>첫 상담 창구로 활용</td></tr>
+<tr><td><b>아산 상회</b></td><td>최대 800만 원, 인큐베이팅</td><td>외국인등록증 보유 대표</td><td>기술창업 요건 없음. 서비스형에 유리</td></tr>
+</table></div>
+
+<h2>일반 창업지원사업의 외국인 신청 가능 여부</h2>
+<div class="tw"><table>
+<tr><th>사업</th><th>가능 여부</th><th>근거</th></tr>
+<tr><td>예비창업패키지(2026)</td><td><span class="t hi">가능</span></td><td>FAQ: "외국인도 사업 신청이 가능한가요? 가능합니다. 외국인등록번호와 성명 입력 시 실명인증이 가능합니다."</td></tr>
+<tr><td>초기창업패키지</td><td><span class="t hi">가능</span> (2025 FAQ)</td><td>2026 FAQ 원문은 <span class="t unk">미확인</span></td></tr>
+<tr><td>창업중심대학(2026)</td><td><span class="t mid">가능으로 보임</span></td><td>특화 공고에 외국인 실명등록, 외국인 대표의 통역 조력 허용 문구</td></tr>
+<tr><td>청년창업사관학교</td><td><span class="t unk">미확인</span></td><td>2025년 외국인 합격 사례 보도는 있음</td></tr>
+<tr><td>모두의 창업, 사회적기업 창업지원, 관광벤처, 로컬기업 육성</td><td><span class="t unk">미확인</span></td><td>공고 발췌에서 국적 문구를 찾지 못함</td></tr>
+</table></div>
+
+<h2>대표 구성의 갈림길</h2>
+<div class="vs">
+  <div><h4>외국인 단독 대표</h4><ul>
+    <li>글로벌 스타트업 창업사업화, KSGC, 특별비자 대상</li>
+    <li>D-8-4 요건(본인이 법인 신설) 충족이 쉬움</li>
+    <li>한국어 사업계획서·발표 부담이 큼</li>
+    <li>대학·지자체 영업에서 한국인 실무자 필요</li>
+  </ul></div>
+  <div><h4>한국인 공동대표 포함</h4><ul>
+    <li>외국인 전용 사업 자격 상실</li>
+    <li>공동·각자대표는 전원이 신청자격을 충족해야 함</li>
+    <li>D-8-4 점수에서 공동 실적은 인원수로 나뉨</li>
+    <li>일반 사업과 B2G 계약 행정은 수월</li>
+  </ul></div>
+</div>
+<p><span class="t sug">제안</span> 비자와 전용 사업을 노리면 외국인 단독 대표 + 한국인 팀원(이사·실무 책임자) 구성이 유리. 아산 상회는 팀원이 내국인이어도 됨.</p>
+
+<h2>신청 실무 유의사항</h2>
+<ul class="check">
+<li><b>K-Startup 가입.</b> 외국인등록번호와 성명으로 실명인증. 안 되면 사전 실명등록이 필요하고 최대 3일 걸리므로 마감 전에 미리 처리.</li>
+<li><b>언어.</b> 외국인 전용 사업은 영어. 일반 사업은 한국어 사업계획서와 발표가 기본.</li>
+<li><b>사업비 계좌.</b> 지정 은행 계좌를 못 열면 선정 취소 가능.</li>
+<li><b>협약기간과 비자 만료.</b> 협약은 8~10개월인데 D-8-4는 최초 1년, D-10-2는 6개월 단위. 협약 전체를 덮는 체류기간을 신청 전에 확보.</li>
+<li><b>중복 수혜.</b> 전용 사업끼리도 제외 규정이 있음. 연도별 신청 순서를 먼저 짤 것.</li>
+<li><b>법인 설립과 자본금.</b> D-8-1(기업투자)은 1억 원 이상 투자가 필요. D-8-4는 투자금 요건이 없고 점수제. 1억 원 미만 출자는 외국환거래법상 신고 대상.</li>
+<li><b>환수 책임.</b> 사업비 환수 시 책임은 대표 개인에게 있음.</li>
+<li><b>예비 단계 사업을 먼저 노릴 때.</b> 법인 설립 전에 신청해야 하고, 선정 후 창업 시점에 D-8-4 전환이 가능한지 미리 확인.</li>
+</ul>
+
+<h2>확인하지 못한 것</h2>
+<ul>
+<li>일반 사업 공고의 체류자격 요건 유무(국적이 아니라 비자 종류를 묻는지).</li>
+<li>D-2 재학 중 특별비자(D-8-4S) 허용 여부.</li>
+<li>예비창업패키지 지원금이 D-8-4의 "직접 사업비 3천만 원 이상" 항목으로 인정되는지.</li>
+<li>외국인 대표의 4대보험·세무·대출 세부.</li>
+</ul>
+<p class="small">이 페이지는 일반 정보이며 개별 사건의 법률 판단이 아님. 실제 변경 신청 전에는 출입국·외국인청 또는 GSC 상담으로 확정할 것.</p>
+</section>
+
+<!-- ============ 3 PSST ============ -->
+<section class="page" id="p3">
+<h1>3. PSST 사업계획서 검수 기준과 2025~2026 트렌드</h1>
+<p class="sub">문제인식(P) · 실현가능성(S) · 성장전략(S) · 팀구성(T)</p>
+
+<div class="lead"><div class="k">결론</div>
+<ul>
+<li><b>PSST 4항목은 그대로, 평가 방식이 달라짐.</b> 다단계 오디션, 멘토 3인 다면 심사, AI 생성률·표절 검사, 활동 과정 평가가 붙음.</li>
+<li><b>WELLS의 정책 명분은 충분.</b> 유학생 30만 명 조기 달성, '유치에서 정착·성장'으로의 전환, 지역 기반 이민정책이 모두 공식 문서에 있음.</li>
+<li><b>약점은 사업성 증거일 가능성이 큼.</b> <span class="t sug">제안</span> 유사 분야에서 선정·투자받은 기업은 누적 처리 건수, 재이용 의사, 기관 네트워크 같은 정량 실적을 앞세웠음.</li>
+<li><b>균형의 방법은 "번역".</b> 사회적 가치를 지불 주체의 비용 절감과 성과지표로 바꿔 쓰면 사회성과 사업성이 한 문장에 들어감.</li>
+</ul></div>
+<div class="note"><b>초안 미첨부.</b> 멘티의 사업계획서 초안이 없어 실제 문장 검수는 하지 못했음. 아래 검수표는 초안에 그대로 대조할 수 있게 만들었음.</div>
+
+<h2>2024 이후 달라진 점</h2>
+<div class="flow">
+  <div><b>2025 양식 간소화</b><small>PSST 각 섹션이 하나의 항목으로 통합. 사회적 가치 도입계획은 성장전략 안으로 이동. 사업비는 1·2단계로 구분</small></div>
+  <div><b>2025 절차 변화</b><small>예비창업패키지에 서류 통과자 대상 인큐베이팅 단계 신설</small></div>
+  <div><b>2026 선정 축소</b><small>예비창업패키지 300명 내외, 평균 0.4억 원. 신청은 늘어 경쟁 심화</small></div>
+  <div><b>2026 모두의 창업</b><small>오디션형 다단계. 2차부터 AI 생성률·표절 검사, 책임멘토 3인 심사</small></div>
+  <div><b>2027 예산안</b><small>모두의 창업 4,411억 원, 예비 단계 일원화 방향. 국회 심의 중</small></div>
+</div>
+
+<h2>사업별 양식과 평가 (2026 공고)</h2>
+<div class="tw"><table>
+<tr><th>사업</th><th>분량</th><th>평가 절차</th><th>과락</th><th>발표</th></tr>
+<tr><td>예비창업패키지</td><td>목차 제외 10쪽 이내</td><td>서류(2배수 내외) → 인큐베이팅 → 발표</td><td class="num">70점 미만</td><td>질의응답 포함 30분 이내, 본인 참석</td></tr>
+<tr><td>초기창업패키지 일반형</td><td>15쪽 내외</td><td>서류 → 심층 인터뷰 → 발표</td><td class="num">60점 미만</td><td>발표 15~20분 포함 30분 이내</td></tr>
+<tr><td>청년창업사관학교</td><td>본문 10쪽 내외</td><td>서류 → 발표</td><td class="num">60점 미만</td><td>25분 내외. 발표 지표에 ESG 계획</td></tr>
+<tr><td>모두의 창업</td><td>서류별 10쪽 이내 권장</td><td>책임멘토 3인 서면 → 관찰+서면 → 지역 공개 IR → 전국 IR</td><td><span class="t unk">미확인</span></td><td>라운드별 IR</td></tr>
+</table></div>
+<ul>
+<li>예비·초기창업패키지 공고에는 항목별 배점이 없음. 가점은 최대 3점.</li>
+<li>공통 작성 규칙: 양식 변경·삭제 불가, 안내문 삭제, 성명·학교명·직장명 등 개인정보 가림. 다른 양식 제출 시 평가 제외.</li>
+<li>모두의 창업 1라운드 이후에는 프로그램 참여 과정, 활동자금 집행 실적, AI 솔루션 활용 실적도 평가 요소.</li>
+</ul>
+
+<h2>공개된 배점으로 보는 "사회적 가치와 사업성의 비중"</h2>
+<p class="small">배점이 공개된 사례: 모두의 창업 소셜벤처 리그(2026 공고 원문). WELLS와 성격이 가장 가까운 평가표.</p>
+<div class="grid g2">
+<div class="card"><h4>서류 단계: 사회문제 중심</h4>
+  <div class="bar"><span>해결방향 적절성</span><i style="width:100%"></i><span>30</span></div>
+  <div class="bar"><span>사회문제 구체성</span><i style="width:67%"></i><span>20</span></div>
+  <div class="bar"><span>해결 필요성</span><i style="width:67%"></i><span>20</span></div>
+  <div class="bar"><span>사회적 가치·임팩트</span><i style="width:67%"></i><span>20</span></div>
+  <div class="bar"><span>지원과제 부합성</span><i class="dim" style="width:33%"></i><span>10</span></div>
+</div>
+<div class="card"><h4>최종 단계: 사회성 50, 사업성 50</h4>
+  <div class="bar"><span>사회문제 해결 가능성</span><i style="width:100%"></i><span>25</span></div>
+  <div class="bar"><span>사회적 가치·임팩트</span><i style="width:100%"></i><span>25</span></div>
+  <div class="bar"><span>혁신성</span><i class="dim" style="width:80%"></i><span>20</span></div>
+  <div class="bar"><span>사업화 실행계획</span><i class="dim" style="width:60%"></i><span>15</span></div>
+  <div class="bar"><span>성장 로드맵</span><i class="dim" style="width:60%"></i><span>15</span></div>
+</div>
+</div>
+<ul>
+<li><b>읽는 법.</b> 서류에서는 문제의 구체성과 해결 방향이 70%. 뒤로 갈수록 사업화·성장 비중이 커짐. 서류는 문제를 좁게, 발표는 돈의 흐름을 선명하게. <span class="t sug">제안</span></li>
+<li>소셜벤처 리그 5대 과제에 '지역사회 돌봄 공백 해소'가 있음. 2026년 응모 1,788명, 서류 경쟁률 17.9:1.</li>
+<li>참고: 재도전성공패키지 2026 서류 배점은 문제인식 35, 실현가능성 30, 성장전략 25, 팀 10(2차 자료).</li>
+</ul>
+
+<h2>최근 선정·투자 사례에서 뽑은 강점</h2>
+<div class="tw"><table>
+<tr><th>기업</th><th>아이템</th><th>선정·투자</th><th>기사에 나온 강점</th></tr>
+<tr><td>케이위드유(Kozy)</td><td>외국인 정착 전 과정 플랫폼</td><td>2025 창업중심대학, 2025.10 첫 투자</td><td>출입국 경험 24년, 행정 데이터 10만 건, 대학·기업·지자체 연결, 오프라인 센터</td></tr>
+<tr><td>케이비자</td><td>외국인 비자 플랫폼</td><td>TIPS(2024.6)</td><td>누적 5,000여 건, 허가율 95%, 재이용 의사 90%</td></tr>
+<tr><td>케이워크파트너스</td><td>근로자·유학생 생활지원</td><td>시드 8억 원(2025.1)</td><td>17개국 대상, 국적별 커뮤니티, 콜센터</td></tr>
+<tr><td>하이어다이버시티</td><td>유학생·외국인 정착 서비스</td><td>시리즈A 누적 60억 원(자사 소개)</td><td>82개 대학 서비스, 협약 대학의 인증 지위 유지를 성과로 제시</td></tr>
+<tr><td>하트스페이스 / 알앤피티</td><td>외국인 생활 / 외국인 대상 AI 의료 정보</td><td>소셜벤처 혁신경연대회 특별상(2025.9)</td><td>외국인 생활·의료 접근성</td></tr>
+<tr><td>오웰헬스</td><td>디지털 인지행동치료(내국인 대상)</td><td>2025 창업도약패키지</td><td>7주 후 우울 34%, 불안 40% 감소라는 사전·사후 수치</td></tr>
+</table></div>
+<div class="map">
+  <div class="h">선정 기업의 공통 강점</div><div class="h"></div><div class="h">WELLS가 만들 강점 <span class="t sug">제안</span></div>
+  <div>누적 실적 수치(건수, 허가율, 재이용률)</div><div class="ar">→</div><div>파일럿 참여자 수, 재참여율, 사전·사후 척도 변화</div>
+  <div>창업자의 도메인 경력</div><div class="ar">→</div><div>대표가 유학생·외국인 당사자라는 점을 "문제를 직접 겪은 팀"으로 제시</div>
+  <div>기관 네트워크(대학·지자체)</div><div class="ar">→</div><div>대학 국제처 MOU, 상담기관 LOI에 금액과 기간 명시</div>
+  <div>온·오프라인 접점</div><div class="ar">→</div><div>오프라인 웰니스 프로그램 + 다국어 온라인 예약·기록</div>
+  <div>좁힌 타깃(국적·체류 목적)</div><div class="ar">→</div><div>1차 타깃을 국적·지역·과정으로 한정(예: 비수도권 대학 학위과정 신입 유학생)</div>
+</div>
+<p class="small">투자자들은 외국인을 하나의 시장으로 보지 말고 국적과 체류 목적별로 나누라고 지적함. 외국인 대상 웰니스·정신건강 아이템의 예비·초기창업패키지 선정 사례는 찾지 못함(미확인). 선례가 없다는 점은 차별성이자 검증 부담.</p>
+
+<h2>PSST 항목별 검수표 <span class="t sug">제안</span></h2>
+<div class="grid g2">
+<div class="card"><div class="no">P 문제인식</div><h4>평가위원 질문: 누가, 얼마나 자주, 얼마나 심하게? 학교 상담센터로 왜 안 되나?</h4>
+<ul class="check">
+<li>1차 타깃이 국적·지역·과정으로 좁혀져 있는가</li>
+<li>직접 인터뷰·설문의 대상 수, 국적, 시기가 적혀 있는가</li>
+<li>기존 대안(학교 상담센터, 지자체 센터)의 이용률과 불만 이유가 있는가</li>
+<li>문제가 대학·지자체의 비용으로도 쓰여 있는가</li>
+<li>공식 통계의 기준일과 출처가 붙어 있는가</li>
+</ul><p class="small">흔한 약점: "외국인은 힘들다" 식 일반론.</p></div>
+<div class="card"><div class="no">S 실현가능성</div><h4>평가위원 질문: 협약기간 안에 무엇이 나오나? 상담·의료 규제와 개인정보는?</h4>
+<ul class="check">
+<li>핵심 서비스가 1~2개로 좁혀져 있는가</li>
+<li>월별 일정과 산출물 수량이 있는가</li>
+<li>파일럿 결과(참여자 수, 재참여율, 만족도)가 있는가</li>
+<li>경쟁·대체재 비교표가 있는가("경쟁사 없음" 금지)</li>
+<li>사업비가 비목별 산출 근거와 함께 1·2단계로 나뉘어 있는가</li>
+<li>상담 자격자, 위기 대응, 개인정보 처리 방식이 적혀 있는가</li>
+</ul><p class="small">흔한 약점: 프로그램 나열.</p></div>
+<div class="card"><div class="no">S 성장전략</div><h4>평가위원 질문: 누가 돈을 내나? 지원금 이후 자금은?</h4>
+<ul class="check">
+<li>지불 주체별 단가와 계약 구조가 표로 있는가</li>
+<li>LOI·MOU에 금액과 기간이 적혀 있는가</li>
+<li>SOM 산식과 1년차 매출표의 숫자가 일치하는가</li>
+<li>사회적 가치 도입계획에 지표, 측정 주기, 보고 대상이 있는가</li>
+<li>지원금 이후 자금 순서(후속 사업, 임팩트 투자)가 있는가</li>
+</ul><p class="small">흔한 약점: 무료 복지사업으로 보임. TAM만 있고 산식 없음.</p></div>
+<div class="card"><div class="no">T 팀구성</div><h4>평가위원 질문: 다국어 상담과 문화 역량은 누가? 전문 자격은?</h4>
+<ul class="check">
+<li>팀원별 경력이 아이템의 어느 부분을 해결하는지 연결돼 있는가</li>
+<li>외국인 당사자·유학생 팀원 또는 자문단이 있는가</li>
+<li>협력 기관의 역할이 구체적인가</li>
+<li>임팩트 측정 담당과 영업 담당이 구분돼 있는가</li>
+<li>학교명·직장명이 가려져 있는가</li>
+</ul><p class="small">흔한 약점: 이력서형 나열.</p></div>
+</div>
+
+<h2>사회적 가치를 사업성으로 번역하기</h2>
+<div class="map">
+  <div class="h">사회적 가치(유학생 관점)</div><div class="h"></div><div class="h">사업성(지불 주체 관점)</div>
+  <div>고립과 우울이 줄어든다</div><div class="ar">→</div><div>대학: 중도탈락률 하락. 인증 기준(4년제 6~8% 미만) 유지</div>
+  <div>도움을 요청할 곳이 생긴다</div><div class="ar">→</div><div>대학: 적응 프로그램 실적과 학생 의견 환류. 2026.9 교육부 전략이 인증에 반영하겠다고 밝힌 항목</div>
+  <div>지역 주민과 교류한다</div><div class="ar">→</div><div>지자체: 생활인구, 지역특화형 비자 정착 성과</div>
+  <div>졸업 후에도 한국에 남고 싶어진다</div><div class="ar">→</div><div>RISE 사업단: 유학생 정주율·취업률 성과지표</div>
+  <div>일하는 외국인이 건강하다</div><div class="ar">→</div><div>기업: 외국인 임직원 이직 감소, EAP 다국어 공백 해소</div>
+</div>
+
+<h3>임팩트 지표 세트 <span class="t sug">제안</span></h3>
+<div class="tw"><table>
+<tr><th>지표</th><th>측정 방법</th><th>누구에게 쓰나</th></tr>
+<tr><td>학업 지속</td><td>참여자와 비참여자의 중도탈락률·재등록률 비교</td><td>대학 제안서, 문제인식</td></tr>
+<tr><td>정신건강</td><td>우울·불안·문화적응 스트레스 척도의 사전·사후 변화(척도는 전문가 자문으로 확정)</td><td>실현가능성, 임팩트</td></tr>
+<tr><td>접근성</td><td>첫 이용까지 걸린 일수, 다국어 연결률</td><td>차별성</td></tr>
+<tr><td>지역 교류</td><td>주민 교류 횟수, 졸업 후 지역 체류 전환율</td><td>지자체 제안서</td></tr>
+<tr><td>SROI</td><td>투입 대비 화폐화 편익. 가정을 표 아래 적고 보수적으로</td><td>소셜벤처 판별, 임팩트 투자</td></tr>
+</table></div>
+<p class="small">기술보증기금 소셜벤처 판별기준은 사회문제 해결 목적의 정관 명시, 성과 측정·보고체계, MOU, 대회 수상을 점수 항목으로 봄. 여기에 맞춰 두면 여러 사업에 재사용 가능.</p>
+
+<h2>시장성: 써도 되는 통계와 산식</h2>
+<div class="tw"><table>
+<tr><th>지표</th><th>수치</th><th>기준</th></tr>
+<tr><td>체류외국인</td><td class="num">2,988,070명</td><td>2026.10 말, 법무부 통계월보</td></tr>
+<tr><td>유학생(교육부)</td><td class="num">208,962 → 253,434 → 307,464명</td><td>2024 → 2025 → 2026, 각 4월 1일</td></tr>
+<tr><td>유학생 구성</td><td>학위 223,191명, 비학위 84,273명. 베트남 31.5%, 중국 25.7%</td><td>2026.4</td></tr>
+<tr><td>비수도권 유학생</td><td class="num">145,842명(47.4%)</td><td>2026, 교육부 전략</td></tr>
+<tr><td>중도탈락률(학위과정)</td><td class="num">7.1 → 7.0 → 6.1 → 5.8%</td><td>2023 → 2026. 강원권 전문대 19.5% 등 지역 편차 큼</td></tr>
+<tr><td>유학생 출신 불법체류</td><td class="num">31,665명</td><td>2026.9, 국정감사. 어학연수(D-4) 불법체류율 29.2%, 학위과정 3.6%</td></tr>
+<tr><td>졸업 후</td><td>70% 출국. 출국자 제외 취업률 34.3%</td><td>법무부 추적 분석(2026.9)</td></tr>
+<tr><td>이주민 미충족 의료율</td><td>28.2%(내국인 11.5%). 이유: 비용 54.1%, 의사소통 27.9%</td><td>2021 보고서, 이주민 1,060명 조사</td></tr>
+<tr><td>유학생 우울 유병률, 국내 웰니스 시장 금액</td><td><span class="t unk">미확인</span></td><td>신뢰할 수치를 찾지 못함. 직접 조사로 대체 권장</td></tr>
+</table></div>
+<h3>시장규모 산식의 틀 <span class="t sug">제안</span></h3>
+<pre>TAM  웰니스 시장 전체로 잡지 않음. "유학생·외국인 정착 지원에 기관이 쓰는 돈"으로 정의
+SAM  지불 주체 수 × 연 계약 단가
+     예) 교육국제화역량 인증대학(학위과정) 181교 × 2천만~5천만 원 = 약 36억~90억 원
+         단가는 실제 발주 사례 범위(수의계약 한도 2천만 원, 대학 용역 5천만 원대)
+SOM  1~3년 안에 실제로 계약할 수 있는 기관 수 × 단가
+     예) 1년차 3개교 × 2천만 원 = 6천만 원   ← 1년차 매출표와 숫자가 같아야 함</pre>
+<p class="small">예시의 단가는 관찰된 발주 금액 범위일 뿐이며, WELLS의 실제 견적이나 LOI 금액으로 바꿔야 함.</p>
+
+<h2>감점 요인과 고득점 요인</h2>
+<div class="vs">
+  <div><h4>반복 지적되는 감점 요인</h4><ul>
+    <li>문제가 대표 생각에만 있고 고객 근거가 없음</li>
+    <li>TAM만 있고 SAM·SOM 산식이 없음</li>
+    <li>"경쟁사 없음" 주장, 출처 없는 숫자</li>
+    <li>항목 간 숫자 불일치(시장 규모와 매출표)</li>
+    <li>사업비가 "마케팅·인건비 등에 활용" 식 나열</li>
+    <li>"지원금 없으면 사업 불가" 표현</li>
+    <li>다른 양식 제출, 대필·표절</li>
+  </ul></div>
+  <div><h4>고득점 요인</h4><ul>
+    <li>고객 수 × 전환율 × 단가가 작더라도 연결된 매출 논리</li>
+    <li>현재 단계 → 지원금 사용 → 다음 단계 구조</li>
+    <li>주장 → 수치 → 출처 순서의 문장</li>
+    <li>직접 조사 데이터와 팀 고유 경험</li>
+    <li>발표에서 대표가 판단 근거를 직접 설명</li>
+  </ul></div>
+</div>
+<p class="small">위 요인은 공고 조항과 민간 가이드에서 정리한 것. 창업진흥원이 직접 낸 탈락 사유 가이드나 평가위원 실명 인터뷰는 찾지 못함.</p>
+</section>
+
+<!-- ============ 4 B2G ============ -->
+<section class="page" id="p4">
+<h1>4. B2G 제안과 협력 전략</h1>
+<p class="sub">어디에, 무엇을, 어떻게 제안하고 협력사는 어떻게 확보하나</p>
+
+<div class="lead"><div class="k">결론</div>
+<ul>
+<li><b>첫 계약은 대학 대상 2천만~5천만 원 소액 용역이 가장 현실적.</b> 실제 대학 발주가 5천만 원대에 몰려 있음(건국대 5,000만 원, 중부대 충남 RISE 5,700만 원).</li>
+<li><b>대학이 사는 이유는 인증 유지와 정주 성과.</b> 교육국제화역량 인증(불법체류율 1~2% 미만, 중도탈락률 6~8% 미만)과 RISE 성과지표(정주율·취업률).</li>
+<li><b>"상담 건수"로 제안하면 안 맞음.</b> 4주기 인증에서 상담률 지표가 삭제됨. "이탈 예방, 적응 프로그램 실적, 학생 의견 환류"로 제안.</li>
+<li><b>지자체 보조금은 직접 받기 어려움.</b> 신청 대상이 비영리·대학인 경우가 많음. 컨소시엄 또는 기존 수탁기관의 프로그램 공급자로 진입.</li>
+<li><b>청년창업기업·여성기업이면 5천만 원까지 1인 견적 수의계약 가능.</b> 팀이 이 요건에 해당하는지가 영업의 지렛대.</li>
+</ul></div>
+
+<h2>어디에 무엇을 어떻게</h2>
+<div class="tw"><table>
+<tr><th>제안처</th><th>사는 이유</th><th>무엇을</th><th>어떻게</th><th>첫 접점</th></tr>
+<tr><td><b>대학</b><br>국제처, RISE 사업단</td><td>인증 유지, 중도탈락·불법체류 관리, RISE 정주 성과</td><td>유학생 적응·웰니스 프로그램(학기 단위), 사전·사후 측정 보고서</td><td>2천만 원 이하 수의계약 → 5천만 원대 용역 입찰</td><td>국제처 실무자 + 사업단 담당 교수를 함께</td></tr>
+<tr><td><b>지자체</b><br>외국인주민·인구정책 부서</td><td>외국인주민 정착, 지방소멸 대응, 비자 시범사업 성과</td><td>지역 교류형 웰니스 프로그램, 정착 지원 프로그램 운영</td><td>공모는 비영리·대학과 컨소시엄. 용역은 소액 견적공고</td><td>외국인주민지원센터 수탁기관</td></tr>
+<tr><td><b>고용부 계열</b><br>외국인근로자 지원센터</td><td>외국인근로자 지역정착 지원사업(광역 2억, 기초 0.5억 원, 3년)</td><td>심리·운동 프로그램 공급</td><td>지자체가 지정한 수행기관에 프로그램 납품</td><td>선정 지자체(진주, 울산, 청주 등)</td></tr>
+<tr><td><b>한국관광공사·웰니스 관광지</b></td><td>외래객 웰니스 관광 활성화</td><td>유학생 체험단, 웰니스 관광지 공동 기획</td><td>발주처보다 채널 파트너로</td><td>우수 웰니스 관광지 88곳</td></tr>
+<tr><td><b>기업</b><br>외국인 임직원 보유</td><td>이직 방지, EAP 다국어 공백</td><td>사업장 방문형 웰니스, 다국어 상담 연계</td><td>EAP 업체의 다국어 하청 공급자</td><td>EAP 업체, 인사팀</td></tr>
+<tr><td><b>재단</b><br>장학·사회공헌</td><td>장학생 케어, 사회공헌 실적</td><td>장학생 케어 패키지, 대학 무상 파일럿 후원</td><td>후원 협약</td><td>외국인 장학생을 둔 장학재단</td></tr>
+</table></div>
+
+<h2>단계별 로드맵 <span class="t sug">제안</span></h2>
+<div class="stairs">
+  <div><b>1. 무상·후원 파일럿</b><div class="amt">0원, 1학기</div>인증 경계 대학이나 전문대와 MOU. 4~8주 프로그램에 사전·사후 측정을 넣음</div>
+  <div><b>2. 소액 수의계약</b><div class="amt">2천만 원 이하 (자격 되면 5천만 원)</div>대학 국제처·RISE 사업단, 지자체 센터. 1인 견적으로 빠르게 계약</div>
+  <div><b>3. 공모·보조금</b><div class="amt">2천만~3천만 원대</div>도 민간단체 공모, RISE 과제 컨소시엄, 고용부 사업 수행기관. 대학·비영리와 공동 신청</div>
+  <div><b>4. 다년 위탁</b><div class="amt">억 단위</div>권역 유학생 지원센터, 외국인주민지원센터. 협상계약·민간위탁(김포 센터 연 16.3억 원, 서울 구 단위 3억 원대)</div>
+</div>
+
+<h2>대학</h2>
+<h3>구매 이유가 되는 정책 압력</h3>
+<div class="tw"><table>
+<tr><th>항목</th><th>내용</th></tr>
+<tr><td>인증 기준(4주기)</td><td>불법체류율 1~2% 미만(유학생 1천 명 이상 대학 1%), 중도탈락률 6~8% 미만(전문대 7~9%)</td></tr>
+<tr><td>지표 변화</td><td>13개에서 10개로. 생활·진로 지원 지표 통합, 상담률 지표 삭제</td></tr>
+<tr><td>2025 인증 결과</td><td>학위과정 인증 181교(우수 39교), 비자정밀심사대학 16교</td></tr>
+<tr><td>인증 주기</td><td>인증기간 4년, 매년 모니터링. 2026년 결과 발표는 2월 12일</td></tr>
+<tr><td>2026.9 교육부 전략</td><td>인증 평가에서 상담·지원 프로그램 실적과 학생 의견 환류를 보도록 내실화. '광역형 유학생 지원센터'(진로·상담·적응) 정책 예시 제시</td></tr>
+<tr><td>강화되는 제재</td><td>2029년부터 2년 연속 경영위기대학은 유학생 비자 발급 금지(언론 보도)</td></tr>
+</table></div>
+<h3>외부 위탁 실제 사례</h3>
+<div class="tw"><table>
+<tr><th>발주처</th><th>용역</th><th>금액</th><th>시기</th></tr>
+<tr><td>건국대</td><td>외국인 유학생 맞춤형 관리 프로그램 위탁</td><td class="num">예산 5,000만 원, 낙찰 4,590만 원</td><td>2025.4</td></tr>
+<tr><td>발주처 미확인</td><td>유학생 학교생활 적응 및 심리·정서 지원 연구용역</td><td class="num">예산 5,000만 원, 낙찰 4,497.5만 원</td><td>2025.6</td></tr>
+<tr><td>중부대(충남 RISE)</td><td>외국인 지역사회 정주 및 취업지원 플랫폼 구축</td><td class="num">5,700만 원</td><td>2025.11~2026.1</td></tr>
+<tr><td>부경대(RISE)</td><td>외국인 유학생 취업·정주 통합지원 프로그램 운영</td><td class="num">1억 원</td><td>2026.8~2027.2</td></tr>
+<tr><td>인하대, 강원대 등</td><td>심리상담센터와 유학생 정신건강 협약</td><td><span class="t unk">미확인</span></td><td></td></tr>
+</table></div>
+<h3>계약 방식과 타이밍</h3>
+<ul>
+<li>사립대는 국가계약법 시행령을 준용. 국립대 산학협력단도 2천만 원 이하는 1인 견적 가능.</li>
+<li>인천대 산단 기준 수의계약은 평균 12영업일, 공개입찰은 평균 30영업일.</li>
+<li>일부 대학은 2천만 원 초과 시 공개경쟁, 수의계약도 2인 견적 원칙. 대학별 규정 확인 필요.</li>
+<li>RISE 예시 재원: 제주 'Study Jeju' 연 27억 원(성과지표는 유학생 취업률·정주율). 제주 RISE 제안요청서는 기업·기관 컨소시엄 참여를 권장.</li>
+<li><span class="t sug">제안</span> 3월 학기분은 11~1월, 9월 학기분은 5~7월에 제안. 11~12월에는 RISE 연차 종료 전 단기 소액 과업을 노림.</li>
+</ul>
+
+<h2>지자체</h2>
+<h3>수의계약 한도 (지방계약법 시행령)</h3>
+<div class="card">
+  <div class="bar"><span>누구나</span><i class="dim" style="width:20%"></i><span>2천만</span></div>
+  <div class="bar"><span>청년창업기업</span><i style="width:50%"></i><span>5천만</span></div>
+  <div class="bar"><span>여성·장애인기업</span><i style="width:100%"></i><span>1억</span></div>
+  <div class="bar"><span>사회적기업·사회적협동조합 등</span><i style="width:100%"></i><span>1억</span></div>
+  <div class="bar"><span>소기업·소상공인</span><i style="width:100%"></i><span>1억</span></div>
+  <p class="small">1인 견적 한도는 청년창업기업·여성·장애인·사회적기업이 5천만 원, 그 외는 2천만 원. 청년창업기업은 2025.7 개정으로 추가됨. 세부 요건 조문은 직접 확인하지 못함.</p>
+</div>
+<h3>재원과 실제 사례</h3>
+<div class="tw"><table>
+<tr><th>형태</th><th>사례</th><th>금액·일정</th></tr>
+<tr><td>민간위탁</td><td>김포시 외국인주민지원센터</td><td>2026년 16.31억 원. 위탁 2026.12.31 만료</td></tr>
+<tr><td>민간위탁</td><td>서울 금천외국인주민센터</td><td>2025년 3.32억 원. 건강검진·의료지원 포함</td></tr>
+<tr><td>지방보조금 공모</td><td>경기도 외국인주민·고려인동포 지원사업</td><td>1월 접수, 최대 3천만 원. 대상은 비영리·대학</td></tr>
+<tr><td>국고보조</td><td>고용부 외국인근로자 지역정착 지원</td><td>2026 추가모집 1.7~1.19. 광역 2억, 기초 0.5억 원</td></tr>
+<tr><td>기금</td><td>지방소멸대응기금</td><td>2026년 1조 원, "시설이 아닌 사람 중심"</td></tr>
+<tr><td>비자 시범사업</td><td>광역형 비자(14개 광역), 지역특화형 비자</td><td>2026.12.31 종료 후 재설계 시점. 평가 기준에 사회통합 계획 포함</td></tr>
+<tr><td>소액 용역</td><td>인천시 UN참전국 유학생 평화캠프 운영</td><td>기초금액 6,600만 원, 2025.8</td></tr>
+<tr><td>용역</td><td>한국유교문화진흥원 외국인 국내정착 지원 프로그램</td><td>6,300만 원, 2025.5</td></tr>
+</table></div>
+<p class="small">행안부가 2026.11.19 '지방정부 외국인주민 지원 우수사례 경진대회'를 열었음. 수상 지자체는 관심과 예산이 있는 곳이라 영업 타깃 후보. <span class="t sug">제안</span></p>
+
+<h2>협력사 확보</h2>
+<div class="tw"><table>
+<tr><th>유형</th><th>확인된 후보·사례</th><th>확보 방법 <span class="t sug">제안</span></th></tr>
+<tr><td>다국어 심리상담</td><td>라이트인유(인천, 한·영), YOU&amp;ME심리상담연구소(서울, 한·영, 대학 집단상담 운영), 글로벌트라우마센터</td><td>1~2곳과 LOI. 회기당 단가 정산 구조로 시작</td></tr>
+<tr><td>웰니스 시설·체험</td><td>우수 웰니스 관광지 88곳(명상, 스파, 자연치유)</td><td>파일럿 1회 후 MOU</td></tr>
+<tr><td>병의원·검진</td><td>지자체 외국인주민센터의 병원 네트워크, 부산 유학생 허브의 거점병원</td><td>새로 뚫지 말고 기존 네트워크에 편승</td></tr>
+<tr><td>정착 플랫폼</td><td>하이어다이버시티(주거·금융 MOU 다수), 케이위드유, 케이비자</td><td>경쟁이 아니라 "웰니스 모듈 공급자"로 제휴 제안</td></tr>
+<tr><td>유학생회·커뮤니티</td><td>사례 <span class="t unk">미확인</span></td><td>국적별 리더를 유급 앰배서더로</td></tr>
+</table></div>
+<p class="small">상담 영역을 직접 수행하면 자격과 위기 대응 책임이 생김. 초기에는 자격을 가진 기관과 연계하고 WELLS는 접근성(다국어 연결, 예약, 커뮤니티)을 맡는 구조가 안전. <span class="t sug">제안</span></p>
+
+<h2>벤치마크</h2>
+<div class="tw"><table>
+<tr><th>사업자</th><th>확인된 사실</th><th>시사점 <span class="t sug">제안</span></th></tr>
+<tr><td>하이어다이버시티</td><td>82개 대학 서비스(자사 소개), 시리즈A 누적 60억 원</td><td>"인증 유지"를 가치 제안으로 삼는 것이 통함</td></tr>
+<tr><td>한국취업센터</td><td>RISE·글로컬대학 사업 종합 운영기관을 표방</td><td>RISE 과제 운영 대행 시장이 이미 형성됨</td></tr>
+<tr><td>JB인베스트먼트</td><td>100억 원 규모 외국인 플랫폼 전용 펀드</td><td>이 분야 전용 투자자가 존재</td></tr>
+<tr><td>Uwill(미국)</td><td>1,000개 이상 대학. 스코틀랜드 대학 공동조달에 경쟁입찰로 선정</td><td>공동조달 진입이 확산 경로</td></tr>
+<tr><td>Sonder(호주)</td><td>대학 유학생 안전·웰빙에서 출발해 확장</td><td>WELLS와 출발점이 가장 유사</td></tr>
+</table></div>
+
+<h2>제안서 필수 구성 <span class="t sug">제안</span></h2>
+<ul class="check">
+<li><b>문제 정의.</b> 해당 대학의 중도탈락률·불법체류율과 인증 기준 간 격차. "혼자 해결 53.9%" 데이터.</li>
+<li><b>성과지표.</b> RISE 지표(정주율·취업률)와 인증 지표(적응 프로그램 실적, 의견 환류)에 맞춘 KPI.</li>
+<li><b>과업 범위와 단가표.</b> 회기·인원 기준. 5천만 원 이하 패키지로 설계.</li>
+<li><b>수행 체계.</b> 상담 자격자, 협력기관 LOI, 지원 언어.</li>
+<li><b>위기 대응.</b> 위기 개입 절차, 개인정보와 비밀보장.</li>
+<li><b>실적.</b> 파일럿의 사전·사후 결과.</li>
+<li><b>계약 자격 증빙.</b> 청년창업·여성기업 확인서 등.</li>
+</ul>
+
+<h2>연간 제안 캘린더</h2>
+<div class="cal">
+  <div class="peak"><div class="m">12월 (지금)</div><span class="chip c">지자체 2027 계획 담당자 접촉</span><span class="chip c">대학 3월 학기 제안</span></div>
+  <div class="peak"><div class="m">1월</div><span class="chip c">경기도 공모</span><span class="chip c">고용부 추가모집</span><span class="chip c">대학 연간 용역 공고</span></div>
+  <div><div class="m">2월</div><span class="chip">인증 결과 발표</span><span class="chip c">탈락·경계 대학 영업</span></div>
+  <div><div class="m">3~4월</div><span class="chip c">대학·서울시 용역 공고</span><span class="chip">1학기 파일럿</span></div>
+  <div><div class="m">5~8월</div><span class="chip c">2학기 제안</span><span class="chip">민간위탁 재선정 대비</span></div>
+  <div><div class="m">9~11월</div><span class="chip c">RISE 잔여 과업</span><span class="chip">실적 정리</span></div>
+</div>
+<p class="small">확인하지 못한 것: 지자체 본예산 편성 일정, RISE 과제 공모 시기, 보건소·정신건강복지센터의 외국인 사업, 주민참여예산·고향사랑기금 사례, 조선업 등 기업 현장 사례.</p>
+</section>
+
+<!-- ============ 5 AI ============ -->
+<section class="page" id="p5">
+<h1>5. "AI 활용 시장조사 효율화"란 무엇인가</h1>
+<p class="sub">용어의 뜻, 실제로 하는 일, 한계, WELLS 적용</p>
+
+<div class="lead"><div class="k">결론</div>
+<ul>
+<li><b>공식 용어가 아님.</b> 창업 교육 현장에서 쓰는 말로, "시장조사에서 손이 많이 가는 부분을 AI에 맡겨 시간을 줄인다"는 뜻.</li>
+<li><b>핵심은 작업 분담.</b> 자료 찾기·요약·표 정리·계산 검산은 AI에. 수치의 진위 확인과 고객을 직접 만나는 일은 사람이.</li>
+<li><b>줄인 시간의 용도가 중요.</b> 책상 조사 시간을 줄여 고객 인터뷰와 파일럿에 쓰는 것이 "효율화"의 실제 목적.</li>
+<li><b>규칙은 하나.</b> AI가 만든 숫자는 쓰지 않음. 모든 수치는 열어 볼 수 있는 원문에 연결.</li>
+</ul></div>
+
+<h2>왜 지금 이 말이 나오나</h2>
+<ul>
+<li>2026.9 서울창조경제혁신센터가 중기부·창업진흥원 사업으로 'AI 활용 실전 사업계획서 완성 캠프'를 운영. 공고문 심사기준 분석, TAM-SAM-SOM 시장 분석, 수익구조 설계, AI 교차 모의평가가 과정에 포함됨. 멘티가 쓴 표현은 이런 교육에서 온 것으로 보임.</li>
+<li>'모두의 창업' 1라운드 이후 평가 요소에 AI 솔루션 활용 실적이 들어감.</li>
+<li>동시에 '모두의 창업' 2차부터 AI 생성률 검사와 표절 검사가 도입됨. 공고에는 타인이 대신 작성해 제출하면 작성자와 도전자 모두 처벌될 수 있다는 문구가 있음. AI를 쓰는 것과 남이 대신 써 주는 것은 다름.</li>
+</ul>
+
+<h2>시장조사의 4가지 일과 AI의 역할</h2>
+<div class="tw"><table>
+<tr><th>일</th><th>AI가 줄여 주는 것</th><th>도구 유형</th><th>사람이 꼭 할 일</th></tr>
+<tr><td><b>1. 책상 조사</b><br>정책, 통계, 선행 사례</td><td>수십 개 자료를 읽고 출처와 함께 요약</td><td>딥리서치 기능(ChatGPT, Gemini, Perplexity, Claude)</td><td>인용된 원문을 열어 수치와 기준일 확인</td></tr>
+<tr><td><b>2. 시장규모 산정</b><br>TAM·SAM·SOM</td><td>산식 구성, 단위 통일, 검산, 가정 목록화</td><td>대화형 AI + 스프레드시트</td><td>고객 수와 단가를 1차 출처와 실제 견적으로 입력</td></tr>
+<tr><td><b>3. 경쟁·정책 모니터링</b></td><td>경쟁사 비교표 초안, 공고 평가기준 분석, 신규 공고 요약</td><td>딥리서치, 자료 기반 노트(NotebookLM 등)</td><td>가격과 실적을 공식 자료로 재확인</td></tr>
+<tr><td><b>4. 고객 조사</b><br>인터뷰, 설문</td><td>질문지 초안, 다국어 번역, 녹취 정리, 주제별 분류</td><td>전사·분석 도구, 대화형 AI</td><td>실제 고객을 만나는 일. AI 가상 응답으로 대체 불가</td></tr>
+</table></div>
+<p class="small">도구는 한 가지만 쓰지 말고 작성용과 검토용을 나누는 것이 좋음. 같은 AI는 자기가 쓴 글에 관대함. 2026.11 비교 글 기준 Gemini는 무료 요금제에도 딥리서치가 포함돼 있어 비용 없이 시작 가능.</p>
+
+<h2>작업 흐름</h2>
+<div class="flow">
+  <div><b>범위 고정</b><small>구매자, 문제, 지역, 연도를 한 문장으로</small></div>
+  <div><b>근거표 먼저</b><small>계산 전에 출처 목록부터 수집</small></div>
+  <div><b>원문 확인</b><small>사람이 링크를 열어 수치와 기준일 대조</small></div>
+  <div><b>상향식 계산</b><small>고객 수 × 단가. 모든 산식 공개</small></div>
+  <div><b>가정 점검</b><small>가정 목록과 민감도 상위 3개</small></div>
+  <div><b>교차 검토</b><small>다른 AI에 평가위원 역할을 주고 약점 지적</small></div>
+</div>
+
+<h2>맡겨도 되는 일과 안 되는 일</h2>
+<div class="tw"><table>
+<tr><th>구분</th><th>예</th><th>신청자가 할 일</th></tr>
+<tr><td><span class="t hi">비교적 안전</span></td><td>메모 구조화, 문장 축약, 중복 제거, 맞춤법, 예상 질문 생성, 번역 초안</td><td>원문에 없는 사실이 추가됐는지 확인</td></tr>
+<tr><td><span class="t mid">반드시 검증</span></td><td>통계·정책·법률 요약, 경쟁사 비교, 시장규모 계산</td><td>공식 원문과 기준일 확인, 출처 기록</td></tr>
+<tr><td><span class="t no2">쓰면 안 됨</span></td><td>가상의 시장규모, 고객 인터뷰, 매출, 협약, 인증, 성과 작성</td><td>실제 조사와 증빙으로 대체</td></tr>
+<tr><td><span class="t lo">입력 금지</span></td><td>참여자 명단, 상담 내용, 계약서 원문, 계정 정보</td><td>입력 전 삭제 또는 가명 처리</td></tr>
+</table></div>
+<div class="note"><b>WELLS는 특히 주의.</b> 유학생의 건강·상담 정보는 민감정보. 인터뷰 녹취나 설문 원자료를 AI에 넣기 전에 이름, 학교, 국적 조합 등 식별 가능한 내용을 지워야 함.</div>
+
+<h2>"AI 가상 고객"의 한계</h2>
+<ul>
+<li>AI로 가상 응답자를 만들어 설문·인터뷰를 대신하는 방식(합성 응답자)이 2026년에 많이 소개됨.</li>
+<li>2026년 연구들의 공통 결론: 익숙한 질문의 평균값은 비슷하게 맞추지만, 개인차와 집단 간 차이를 놓치고 긍정 응답을 부풀리며 변화를 따라가지 못함.</li>
+<li>한국어 합성 패널 검증 연구에서는 실제 조사와의 평균 오차가 14~19%p였음. 다른 조사에서는 지불의사를 약 16% 높게 추정.</li>
+<li>WELLS 고객은 다국적 유학생이라 AI 학습 자료가 더 적은 집단. 가상 응답의 신뢰도는 더 낮다고 봐야 함. <span class="t sug">제안</span></li>
+<li>쓸 수 있는 곳: 인터뷰 질문지 사전 점검, 가설 만들기. 쓰면 안 되는 곳: 수요 증거, 지불의사, 사업계획서의 "고객 조사 결과".</li>
+</ul>
+
+<h2>WELLS용 1차 출처 목록</h2>
+<div class="tw"><table>
+<tr><th>알고 싶은 것</th><th>1차 출처</th><th>주기</th></tr>
+<tr><td>체류외국인, 체류자격별 인원</td><td>법무부 출입국·외국인정책 통계월보</td><td>매월 말</td></tr>
+<tr><td>대학별 유학생 수</td><td>교육부·한국교육개발원 교육기본통계, 국내 고등교육기관 외국인 유학생 통계</td><td>매년(4월 1일 기준)</td></tr>
+<tr><td>대학별 중도탈락률</td><td>대학알리미 공시</td><td>매년</td></tr>
+<tr><td>지자체별 외국인주민</td><td>행안부 지방자치단체 외국인주민 현황</td><td>매년</td></tr>
+<tr><td>유학생 생활 실태</td><td>통계청·법무부 이민자 체류실태 및 고용조사(KOSIS)</td><td>매년</td></tr>
+<tr><td>인증대학 명단과 기준</td><td>교육부·법무부 교육국제화역량 인증 결과</td><td>매년 2월</td></tr>
+<tr><td>실제 발주 금액</td><td>나라장터 입찰·계약 정보</td><td>수시</td></tr>
+<tr><td>정책 방향</td><td>교육부 유학생 전략, 법무부 외국인정책 시행계획, 각 시도 RISE 계획</td><td>수시</td></tr>
+</table></div>
+
+<h3>근거 기록표 예시</h3>
+<div class="tw"><table>
+<tr><th>문장에 쓴 수치</th><th>발표 기관</th><th>문서명</th><th>기준일</th><th>확인자·확인일</th></tr>
+<tr><td>유학생 307,464명</td><td>교육부·한국교육개발원</td><td>2026년 교육기본통계</td><td>2026.4.1</td><td>(이름) 2026.12.1</td></tr>
+<tr><td>체류외국인 2,988,070명</td><td>법무부</td><td>통계월보 2026년 10월호</td><td>2026.10.31</td><td>(이름) 2026.12.1</td></tr>
+<tr><td>파일럿 재참여율 ○○%</td><td>자체 조사</td><td>참여 기록(n=○○)</td><td>○○학기</td><td>(이름)</td></tr>
+</table></div>
+<p class="small">발표평가에서 "이 숫자 어디서 나왔나"라는 질문에 바로 답할 수 있게 하는 표. AI 생성률 검사 대비에도 가장 확실한 방법.</p>
+
+<h3>바로 쓸 수 있는 지시문 3개</h3>
+<pre>[출처 수집]
+한국 내 외국인 유학생의 중도탈락과 정착에 관한 2025~2026년 공식 통계를 찾아줘.
+정부·공공기관 원문만 쓰고, 수치마다 기관명, 문서명, 기준일, 링크를 표로 정리해줘.
+확인되지 않은 수치는 만들지 말고 "검증 필요"라고 적어줘.
+
+[산식 검산]
+아래는 내가 직접 확인한 대학 수와 견적 단가야. 이 값만 써서 SAM과 SOM을 계산하고,
+모든 산식과 가정을 나열해줘. 가정 중 결과에 가장 큰 영향을 주는 3개를 골라줘.
+
+[교차 모의평가]
+너는 까다로운 정부지원사업 평가위원이야. 아래 사업계획서를 문제인식, 실현가능성,
+성장전략, 팀구성으로 나눠 약점을 지적하고, 발표평가 예상 질문 10개를 만들어줘.
+"이 팀이 탈락한다면 이유가 무엇일지"도 써줘.</pre>
+
+<h2>멘티에게 줄 숙제 <span class="t sug">제안</span></h2>
+<ul class="check">
+<li>근거 기록표를 만들고 사업계획서의 모든 수치를 옮겨 적기</li>
+<li>딥리서치로 "유학생 정착 지원에 돈을 쓰는 기관" 목록 만들기, 그중 10곳의 원문을 직접 열어 확인</li>
+<li>유학생 인터뷰 15명(국적 3개 이상). 질문지는 AI로 초안, 인터뷰는 직접</li>
+<li>대학 국제처 담당자 3명 인터뷰. "작년에 유학생 프로그램에 얼마를 썼는가"를 물어 단가 확보</li>
+<li>작성용과 다른 AI로 교차 모의평가를 돌려 약점 5개 받기</li>
+</ul>
+</section>
+
+<!-- ============ 6 출처 ============ -->
+<section class="page" id="p6">
+<h1>6. 출처와 확인하지 못한 것</h1>
+<p class="sub">조사 방법: 2026-12-01 웹 검색과 공고·보도자료 발췌 확인. 공고문 원본 파일 전체를 열람한 것은 아님</p>
+
+<div class="note"><b>읽을 때 주의.</b> 금액과 일정 일부는 공고를 정리한 2차 자료에서 가져옴. 멘티에게 전달하기 전에 지원하려는 사업의 원 공고문으로 다시 확인할 것. 2027년 일정은 모두 예상.</div>
+
+<h2>공통 통계</h2>
+<ul>
+<li><a href="https://www.immigration.go.kr/bbs/immigration/227/612544/artclView.do" target="_blank" rel="noopener">법무부 출입국·외국인정책 통계월보 2026년 10월호</a></li>
+<li><a href="https://www.yna.co.kr/view/AKR20260826071400530" target="_blank" rel="noopener">2026 교육기본통계: 유학생 30만 7,464명 (연합뉴스)</a></li>
+<li><a href="https://www.moj.go.kr/bbs/moj/182/610095/artclView.do" target="_blank" rel="noopener">법무부 외국인 유학생 체류·정주 현황 분석 (2026.9)</a></li>
+<li><a href="https://eiec.kdi.re.kr/policy/callDownload.do?dtime=20260908171543&amp;filenum=2&amp;num=286467" target="_blank" rel="noopener">교육부 유학생 인재양성 혁신전략 (2026.9)</a></li>
+<li><a href="https://www.moj.go.kr/bbs/moj/182/611170/artclView.do" target="_blank" rel="noopener">법무부 유학생 비자제도 개선 발표 (2026.10)</a></li>
+<li><a href="https://gnbkoreac.com/trend/2026-11.html" target="_blank" rel="noopener">외국인 유학생 동향 보고서 2026년 11월호 (2차 정리 자료)</a></li>
+<li><a href="https://news.unn.net/news/articleView.html?idxno=599189" target="_blank" rel="noopener">유학생 불법체류 3만 1,665명 (한국대학신문, 2026 국정감사)</a></li>
+<li><a href="http://health.re.kr/wp-content/uploads/2021/03/20210311_023243.pdf" target="_blank" rel="noopener">이주민 미충족 의료 보고서 (2021)</a></li>
+</ul>
+
+<h2>1. 지원사업</h2>
+<ul>
+<li><a href="https://asan-nanum.org/press/asan-sanghoe-2026-batch" target="_blank" rel="noopener">아산 상회 2026 모집</a> · <a href="https://sanghoe.asan-nanum.org/faq" target="_blank" rel="noopener">아산 상회 FAQ</a></li>
+<li><a href="https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1066342&amp;cbIdx=86&amp;parentSeq=1066342" target="_blank" rel="noopener">글로벌 스타트업 창업사업화 2026 (중기부 보도자료)</a> · <a href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119631" target="_blank" rel="noopener">기업마당 공고</a></li>
+<li><a href="https://www.mss.go.kr/common/board/Download.do?bcIdx=1065953&amp;cbIdx=310&amp;streFileNm=a174d423-4e33-4f1c-9648-31825ca8a368.pdf" target="_blank" rel="noopener">2026 예비창업패키지 모집공고(수정)</a></li>
+<li><a href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120391" target="_blank" rel="noopener">2026 사회적기업 창업지원사업 공고</a></li>
+<li><a href="https://www.mss.go.kr/common/board/Download.do?bcIdx=1071348&amp;cbIdx=86&amp;streFileNm=06d8534a-cd7f-4351-9c5d-0ba4f9b2660f.pdf" target="_blank" rel="noopener">초기창업패키지 사회연대경제 트랙 신설 예고 (중기부)</a></li>
+<li><a href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000118407" target="_blank" rel="noopener">관광벤처사업 공모</a> · <a href="https://www.yna.co.kr/view/AKR20260429138700030" target="_blank" rel="noopener">2026 추경 공모 (연합뉴스)</a></li>
+<li><a href="https://www.hyundaimotorgroup.com/ko/story/CONT0000000000180984" target="_blank" rel="noopener">CMK 임팩트프러너</a></li>
+<li><a href="https://ksgc.global/" target="_blank" rel="noopener">K-Startup Grand Challenge</a> · <a href="https://ksgc.global/students" target="_blank" rel="noopener">KSGC for Students</a></li>
+<li><a href="https://www.futurekorea.co.kr/news/articleView.html?idxno=200254" target="_blank" rel="noopener">학생 창업유망팀 300+ 유학생 우선선발</a></li>
+<li><a href="https://www.yna.co.kr/view/AKR20260624160300004" target="_blank" rel="noopener">서울글로벌센터 OASIS 확대 (연합뉴스)</a></li>
+<li><a href="https://www.bgchang.co.kr/news/view.php?idx=110736" target="_blank" rel="noopener">경기도 외국인주민·고려인동포 지원사업</a></li>
+<li><a href="https://www.sedaily.com/article/20111280" target="_blank" rel="noopener">2027 모두의 창업 예산 쟁점 (서울경제)</a> · <a href="https://www.issueon.co.kr/news/articleView.html?idxno=14353" target="_blank" rel="noopener">이슈온</a> · <a href="https://www.issueon.co.kr/news/articleView.html?idxno=14271" target="_blank" rel="noopener">2027 초기·도약패키지 주관기관 모집</a></li>
+</ul>
+
+<h2>2. 외국인 창업자</h2>
+<ul>
+<li><a href="https://www.immigration.go.kr/bbs/immigration/211/486280/download.do" target="_blank" rel="noopener">법무부 기술창업비자 관련 붙임자료</a> · <a href="https://www.hikorea.go.kr/info/InfoSkilMainR.pt" target="_blank" rel="noopener">하이코리아 안내</a></li>
+<li><a href="https://www.oasisvisa.com/kor/process.html" target="_blank" rel="noopener">OASIS 절차 안내</a></li>
+<li><a href="https://www.startup-korea.com/programs/korea-startup-visa" target="_blank" rel="noopener">스타트업 코리아 특별비자 (GSC)</a> · <a href="https://www.mt.co.kr/future/2026/06/12/2026060917520754303" target="_blank" rel="noopener">운영 현황 (머니투데이)</a></li>
+<li><a href="https://ksgc.global/guidelines/KSGC_2026_Recruitment_Guidelines.pdf" target="_blank" rel="noopener">KSGC 2026 모집 가이드라인</a></li>
+<li><a href="https://www.cku.ac.kr/bbs/startup/1136/149625/download.do" target="_blank" rel="noopener">2026 예비창업패키지 FAQ</a></li>
+<li><a href="https://www.easylaw.go.kr/CSP/OnhunqueansInfoRetrieve.laf?onhunqnaAstSeq=89&amp;onhunqueSeq=6605&amp;search_put" target="_blank" rel="noopener">생활법령정보: 유학생 체류자격 외 활동</a></li>
+<li><a href="https://www.kised.or.kr/menu.es?mid=a10214050000" target="_blank" rel="noopener">글로벌스타트업센터 (창업진흥원)</a></li>
+<li><a href="https://www.news1.kr/amp/industry/sb-founded/6196696" target="_blank" rel="noopener">D-8-4 체류자 통계 (뉴스1)</a></li>
+</ul>
+
+<h2>3. PSST</h2>
+<ul>
+<li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148956820" target="_blank" rel="noopener">2026 창업지원사업 통합공고 (정책브리핑)</a></li>
+<li><a href="https://www.mss.go.kr/common/board/Download.do?bcIdx=1071096&amp;cbIdx=217&amp;streFileNm=b11888ef-179d-49cb-8e2b-964a02e9040b.pdf" target="_blank" rel="noopener">2027 중기부 예산안 보도자료</a></li>
+<li><a href="https://www.mss.go.kr/common/board/Download.do?bcIdx=1070616&amp;cbIdx=315&amp;streFileNm=ac948548-9aeb-466a-80c9-318d101037dd.pdf" target="_blank" rel="noopener">모두의 창업 2차 공고</a></li>
+<li><a href="https://www.mss.go.kr/common/board/Download.do?bcIdx=1070161&amp;cbIdx=310&amp;streFileNm=7b88c39c-b63e-4320-a1d6-663e6e24af3e.pdf" target="_blank" rel="noopener">소셜벤처 리그 공고 (배점 원문)</a></li>
+<li><a href="https://www.etnews.com/20260813000056" target="_blank" rel="noopener">모두의 창업 AI 검증 모델 도입 (전자신문)</a></li>
+<li><a href="https://sv.kibo.or.kr/Distinction/WhatIsDist.do" target="_blank" rel="noopener">기술보증기금 소셜벤처 판별기준</a></li>
+<li><a href="https://plus.hankyung.com/apps/newsinside.view?aid=202602070839d&amp;category&amp;sns=y" target="_blank" rel="noopener">케이위드유 (한경)</a> · <a href="https://www.mt.co.kr/future/2024/06/12/2024061115243667664" target="_blank" rel="noopener">케이비자 (머니투데이)</a> · <a href="https://www.unicornfactory.co.kr/article/2025042817023749710" target="_blank" rel="noopener">외국인 플랫폼 전용 펀드 (유니콘팩토리)</a></li>
+<li><a href="https://www.korea.kr/common/download.do?fileId=198530026&amp;tblKey=GMN" target="_blank" rel="noopener">2026 관광벤처 선정 결과 (문체부)</a></li>
+</ul>
+
+<h2>4. B2G</h2>
+<ul>
+<li><a href="https://www.moj.go.kr/bbs/moj/182/490757/download.do" target="_blank" rel="noopener">교육국제화역량 인증 기준 (법무부·교육부)</a> · <a href="https://unipress.co.kr/news/articleView.html?idxno=10816" target="_blank" rel="noopener">4주기 지표 변화</a> · <a href="https://www.kyosu.net/news/articleView.html?idxno=157879" target="_blank" rel="noopener">2025 인증 결과</a></li>
+<li><a href="https://g2b.dima.tools/list/R25BK00770598" target="_blank" rel="noopener">건국대 유학생 관리 프로그램 위탁</a> · <a href="https://g2b.dima.tools/list/R25BK00896958" target="_blank" rel="noopener">유학생 심리·정서 지원 연구용역</a> · <a href="https://grad.joongbu.ac.kr/boardDownload.es?bid=0024&amp;list_no=326758&amp;seq=1" target="_blank" rel="noopener">중부대 RISE 용역</a></li>
+<li><a href="https://jejurise.kr/news/notice.htm?act=download&amp;no=2&amp;seq=885" target="_blank" rel="noopener">제주 RISE Study Jeju</a></li>
+<li><a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1027372849" target="_blank" rel="noopener">지방계약법 시행령 제25조</a></li>
+<li><a href="https://www.gimpocouncil.go.kr/sma/utl/FileDownLoad.php?flCd=apndx&amp;flSn=10100" target="_blank" rel="noopener">김포시 외국인주민지원센터 민간위탁 동의안</a></li>
+<li><a href="https://bojo.openblog.com/p/2026-b995c5cb" target="_blank" rel="noopener">고용부 외국인근로자 지역정착 지원</a> · <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148955792" target="_blank" rel="noopener">2026 지방소멸대응기금</a></li>
+<li><a href="https://lightinu.co.kr/partnerships" target="_blank" rel="noopener">라이트인유 협약 현황</a> · <a href="https://www.ypcskorean.com/ourjourney2" target="_blank" rel="noopener">YOU&amp;ME심리상담연구소</a></li>
+<li><a href="https://hirediversity.career.greetinghr.com/ko/about" target="_blank" rel="noopener">하이어다이버시티</a> · <a href="https://uwill.com/advanced-procurement-for-universities-colleges-apuc-enhances-student-mental-health-support-across-scotland" target="_blank" rel="noopener">Uwill 공동조달</a> · <a href="https://www.blackbird.vc/blog/investment-notes-sonder" target="_blank" rel="noopener">Sonder</a></li>
+</ul>
+
+<h2>5. AI 시장조사</h2>
+<ul>
+<li><a href="https://www.venturesquare.net/1116700" target="_blank" rel="noopener">서울창조경제혁신센터 AI 활용 실전 사업계획서 완성 캠프 (벤처스퀘어)</a> · <a href="https://magazine.hankyung.com/money/article/202609292595c" target="_blank" rel="noopener">한경</a></li>
+<li><a href="https://bizsupportnote.tistory.com/58" target="_blank" rel="noopener">사업계획서 AI 활용 범위 정리 (2차)</a> · <a href="https://webiz.im/blog/business-plan-ai-checklist" target="_blank" rel="noopener">모두의 창업 2차 공고의 대리 작성 조항 (2차)</a></li>
+<li><a href="https://skimle.com/blog/synthetic-respondents-in-research-promise-pitfalls-and-when-to-use-in-2026" target="_blank" rel="noopener">합성 응답자의 한계 정리 (2026.11)</a> · <a href="https://arxiv.org/html/2608.28615v2" target="_blank" rel="noopener">한국어 합성 패널 검증 연구</a> · <a href="https://sprig.com/guides/synthetic-user-primer" target="_blank" rel="noopener">Synthetic Users 2026</a> · <a href="https://www.nngroup.com/articles/synthetic-users" target="_blank" rel="noopener">NN/g</a></li>
+<li><a href="https://ainna.ai/resources/faq/ai-market-research" target="_blank" rel="noopener">AI 시장조사와 출처 추적 규칙</a> · <a href="https://brunch.co.kr/@spark612/76" target="_blank" rel="noopener">시장규모 추정 실전 가이드</a></li>
+<li><a href="https://13k.eu/en/assistants/deep-research-tools" target="_blank" rel="noopener">딥리서치 도구 비교 (2026.11)</a></li>
+</ul>
+
+<h2>확인하지 못한 것 모음</h2>
+<div class="tw"><table>
+<tr><th>주제</th><th>미확인 항목</th><th>확인 방법</th></tr>
+<tr><td>지원사업</td><td>2027 예산 국회 확정 결과와 예비창업패키지 존폐</td><td>12월 말~1월 K-Startup 통합공고</td></tr>
+<tr><td>지원사업</td><td>CMK, 사회적기업 창업지원, 관광벤처, 모두의 창업의 외국인 대표 가능 여부</td><td>주관기관 문의</td></tr>
+<tr><td>외국인 창업자</td><td>일반 사업의 체류자격 요건, D-2 재학 중 특별비자 허용 여부</td><td>GSC 상담, 출입국·외국인청</td></tr>
+<tr><td>PSST</td><td>외국인 대상 웰니스 아이템의 예비·초기창업패키지 선정 사례, 유학생 우울 유병률, 국내 웰니스 시장 금액</td><td>직접 조사로 대체</td></tr>
+<tr><td>B2G</td><td>청년창업기업 세부 요건, 대학 예산 편성 주기, RISE 과제 공모 시기</td><td>법령 조문, 대학 담당자 인터뷰</td></tr>
+<tr><td>멘티 정보</td><td>대표 체류자격, 대표 구성, 법인 여부, 파일럿 실적, 사업계획서 초안</td><td>멘토링 사전 질문 5가지</td></tr>
+</table></div>
+</section>
+
+</main>
+</div>
+<script>
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('nav button'));
+  function show(id,push){
+    if(!document.getElementById(id)) id='p0';
+    document.querySelectorAll('section.page').forEach(function(s){s.classList.toggle('on',s.id===id)});
+    btns.forEach(function(b){b.classList.toggle('on',b.dataset.p===id)});
+    if(push) history.replaceState(null,'','#'+id);
+    window.scrollTo(0,0);
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.p,true)})});
+  document.querySelectorAll('[data-go]').forEach(function(c){c.addEventListener('click',function(){show(c.dataset.go,true)})});
+  if(location.hash) show(location.hash.slice(1),false);
+  addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true})});
+})();
+</script>
+</body>
+</html>
